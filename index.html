@@ -1396,9 +1396,8 @@
               if (error) throw error;
               row.id = targetId;
             } else {
-              const { data, error } = await sb.from('executives').insert([row]).select();
+              const { error } = await sb.from('executives').upsert([row], { onConflict: 'role' });
               if (error) throw error;
-              if (data && data[0]) row.id = data[0].id;
             }
           }
           if (idx >= 0) execsList[idx] = { ...existing, ...row };
