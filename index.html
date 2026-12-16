@@ -169,6 +169,19 @@
     </div>
   </header>
 
+  <!-- URGENT NOTICE BANNER -->
+  <div id="urgent-banner" class="hidden border-b border-gold-400/40 bg-navy-900 px-4 py-2.5 text-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <span id="urgent-banner-badge" class="shrink-0 rounded-full bg-gold-400 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-navy-950">Notice</span>
+        <span id="urgent-banner-text" class="font-medium"></span>
+      </div>
+      <button id="urgent-banner-close" type="button" aria-label="Dismiss notice" class="shrink-0 rounded-lg p-1 text-slate-300 hover:bg-white/10 hover:text-white">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+    </div>
+  </div>
+
   <!-- MAIN MULTI-PAGE ROUTER VIEWPORT -->
   <main class="flex-1">
 
@@ -279,12 +292,25 @@
                     <div id="home-meeting-venue">Labone SHS Campus, Accra</div>
                   </div>
                 </div>
+                <div id="home-meeting-agenda-wrap" class="hidden flex items-start gap-2.5">
+                  <i data-lucide="clipboard-list" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-300"></i>
+                  <div>
+                    <div class="font-semibold text-white">Next Meeting Agenda</div>
+                    <div id="home-meeting-agenda" class="text-slate-200"></div>
+                  </div>
+                </div>
               </div>
             </div>
-            <a href="#/join" class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-unesco-600 px-4 py-2 text-xs font-semibold text-white hover:bg-unesco-700">
-              <span>Apply or Check Status</span>
-              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-            </a>
+            <div class="mt-5 flex flex-col gap-2">
+              <button id="add-meeting-cal-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/20">
+                <i data-lucide="calendar-plus" class="h-3.5 w-3.5 text-gold-400"></i>
+                <span>Add Next Meeting to Calendar</span>
+              </button>
+              <a href="#/join" class="inline-flex items-center justify-center gap-2 rounded-xl bg-unesco-600 px-4 py-2 text-xs font-semibold text-white hover:bg-unesco-700">
+                <span>Apply or Check Status</span>
+                <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -410,26 +436,18 @@
 
     <!-- PAGE: ACHIEVEMENTS -->
     <section id="page-achievements" class="page-view hidden mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <span class="text-xs font-bold uppercase tracking-wider text-unesco-600">Track Record</span>
-      <h1 class="font-display mt-1 text-3xl font-bold text-navy-900 sm:text-4xl">Achievements &amp; Representation</h1>
-      <p class="mt-2 max-w-2xl text-sm text-slate-600">Verified national and international milestones by the Labone Senior High School Club for UNESCO.</p>
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
-        <div class="classic-card rounded-2xl border border-white/10 border-t-4 border-t-gold-400 bg-navy-900 p-6 text-white shadow-lg">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-unesco-600/40 px-3 py-1 text-xs font-semibold text-sky-200">Feb 2025 • Global Forum</span>
-          <h3 class="mt-4 text-lg font-bold">First Global Youth Forum of UNESCO Clubs</h3>
-          <p class="mt-2 text-xs leading-relaxed text-slate-300">Represented Ghana (18–20 Feb 2025) and contributed directly to the <em>Youth Roadmap for Associations and Clubs for UNESCO 2025–2030</em>.</p>
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-unesco-600">Track Record</span>
+          <h1 class="font-display mt-1 text-3xl font-bold text-navy-900 sm:text-4xl">Achievements &amp; Representation</h1>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600">Verified national and international milestones by the Labone Senior High School Club for UNESCO.</p>
         </div>
-        <div class="classic-card rounded-2xl border border-white/10 border-t-4 border-t-gold-400 bg-navy-900 p-6 text-white shadow-lg">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/25 px-3 py-1 text-xs font-semibold text-emerald-200">APCEIU Visit • Accra</span>
-          <h3 class="mt-4 text-lg font-bold">APCEIU Global Citizenship Showcase</h3>
-          <p class="mt-2 text-xs leading-relaxed text-slate-300">Hosted the Asia-Pacific Centre of Education for International Understanding (APCEIU) at Labone SHS to demonstrate student-led GCED learning.</p>
-        </div>
-        <div class="classic-card rounded-2xl border border-white/10 border-t-4 border-t-gold-400 bg-navy-900 p-6 text-white shadow-lg">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/25 px-3 py-1 text-xs font-semibold text-amber-200">2025 • AIRTAD STEAM</span>
-          <h3 class="mt-4 text-lg font-bold">AIRTAD 2025 STEAM &amp; Innovation</h3>
-          <p class="mt-2 text-xs leading-relaxed text-slate-300">Participated alongside UNESCO Ghana in celebrating innovation, STEAM education, and youth empowerment across Accra.</p>
-        </div>
+        <a href="#/admin" class="inline-flex w-fit items-center gap-1.5 rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800">
+          <i data-lucide="award" class="h-3.5 w-3.5 text-gold-400"></i>
+          <span>Manage Awards (Executives)</span>
+        </a>
       </div>
+      <div id="achievements-grid" class="mt-8 grid gap-6 md:grid-cols-3"></div>
     </section>
 
     <!-- PAGE: NEWS & LIVE UPDATES -->
@@ -455,8 +473,20 @@
     <section id="page-events" class="page-view hidden mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <span class="text-xs font-bold uppercase tracking-wider text-unesco-600">Calendar</span>
       <h1 class="font-display mt-1 text-3xl font-bold text-navy-900 sm:text-4xl">Upcoming Events</h1>
-      <p class="mt-1 text-sm text-slate-600">Tap <strong>I'm Attending</strong> on any event to RSVP.</p>
+      <p class="mt-1 text-sm text-slate-600">Tap <strong>I'm Attending</strong> on any event to RSVP and help executives plan seating and materials.</p>
       <div id="events-list" class="mt-8 grid gap-5 md:grid-cols-3"></div>
+
+      <!-- Term 1-3 UNESCO Activity & Observance Calendar -->
+      <div class="mt-14 border-t border-slate-200 pt-10">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-unesco-600">Academic Year Plan</span>
+            <h2 class="font-display mt-1 text-2xl font-bold text-navy-900 sm:text-3xl">Term Activity &amp; UNESCO Observance Calendar</h2>
+            <p class="mt-1 text-sm text-slate-600">Annual international UNESCO observance days and key club milestones across Terms 1–3.</p>
+          </div>
+        </div>
+        <div id="term-calendar-grid" class="mt-6 grid gap-5 md:grid-cols-3"></div>
+      </div>
     </section>
 
     <!-- PAGE: PICTURES & VIDEOS GALLERY -->
@@ -492,6 +522,43 @@
         </a>
       </div>
       <div id="resources-grid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <!-- Official Club Charter & Code of Conduct -->
+      <div id="club-charter-section" class="mt-14 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-unesco-600">Institutional Governance</span>
+            <h2 class="font-display mt-1 text-2xl font-bold text-navy-900">Official Club Charter &amp; Member Code of Conduct</h2>
+            <p class="mt-1 text-xs text-slate-500">Labone Senior High School Club for UNESCO • Affiliated with the Ghana Commission for UNESCO</p>
+          </div>
+          <button type="button" onclick="window.print()" class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-navy-900 hover:bg-slate-100">
+            <i data-lucide="printer" class="h-3.5 w-3.5 text-unesco-600"></i>
+            <span>Print Charter</span>
+          </button>
+        </div>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <div class="rounded-xl border border-slate-100 bg-slate-50 p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-unesco-600">Article I</span>
+            <h3 class="mt-1 text-sm font-bold text-navy-900">Mandate &amp; Affiliation</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">The Labone Senior High School Club for UNESCO operates under the authority of School Management and our Faculty Patrons in alignment with the Ghana Commission for UNESCO and UNESCO Associated Schools Network (ASPnet) ideals.</p>
+          </div>
+          <div class="rounded-xl border border-slate-100 bg-slate-50 p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-unesco-600">Article II</span>
+            <h3 class="mt-1 text-sm font-bold text-navy-900">Membership Duties &amp; Attendance</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">Registered members are expected to attend weekly club meetings punctually, participate actively in at least one core committee (GCED, Eco-Action, STEAM, or Cultural Heritage), and uphold academic discipline.</p>
+          </div>
+          <div class="rounded-xl border border-slate-100 bg-slate-50 p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-unesco-600">Article III</span>
+            <h3 class="mt-1 text-sm font-bold text-navy-900">Conduct, Integrity &amp; Representation</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">Members represent Labone SHS and UNESCO values with respect, inclusivity, non-discrimination, and environmental stewardship on campus and at national or international forums.</p>
+          </div>
+          <div class="rounded-xl border border-slate-100 bg-slate-50 p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-unesco-600">Article IV</span>
+            <h3 class="mt-1 text-sm font-bold text-navy-900">Executive Stewardship</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">Student Executives serve as stewards of club records, finances, official communications, and transparent annual handovers supervised by the Staff Patrons.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- PAGE: EXECUTIVES -->
@@ -507,7 +574,17 @@
           <span>Executive Sign-In</span>
         </a>
       </div>
-      <div id="executives-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div class="mt-8">
+        <h2 class="font-display text-xl font-bold text-navy-900">Patrons &amp; Staff Advisors</h2>
+        <p class="mt-0.5 text-xs text-slate-500">Faculty patrons supervising club governance, institutional partnerships, and student mentorship.</p>
+        <div id="patrons-grid" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <div class="mt-10 border-t border-slate-200 pt-8">
+        <h2 class="font-display text-xl font-bold text-navy-900">Student Executive Committee</h2>
+        <p class="mt-0.5 text-xs text-slate-500">Elected student leaders coordinating programmes, communications, and campus activities.</p>
+        <div id="executives-grid" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
     </section>
 
     <!-- PAGE: PUBLIC CLUB MEMBERS DIRECTORY -->
@@ -710,9 +787,10 @@
           <div class="flex flex-wrap gap-2 border-b border-slate-100 pb-3">
             <button type="button" data-studio-tab="news" class="studio-tab-btn rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white">News / Live</button>
             <button type="button" data-studio-tab="media" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Gallery Media</button>
-            <button type="button" data-studio-tab="event" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Events</button>
+            <button type="button" data-studio-tab="event" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Events &amp; Calendar</button>
+            <button type="button" data-studio-tab="achievements" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Achievements</button>
             <button type="button" data-studio-tab="resources" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Resources (PDFs)</button>
-            <button type="button" data-studio-tab="execs" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Executives</button>
+            <button type="button" data-studio-tab="execs" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Leadership &amp; Patrons</button>
             <button type="button" data-studio-tab="settings" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Club Info &amp; Socials</button>
             <button type="button" data-studio-tab="members" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Members</button>
             <button type="button" data-studio-tab="feedback" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Inbox</button>
@@ -830,8 +908,51 @@
             </form>
 
             <div class="border-t border-slate-100 pt-5">
-              <h3 class="text-sm font-bold text-navy-900">Manage Events</h3>
+              <h3 class="text-sm font-bold text-navy-900">Manage Events &amp; RSVPs</h3>
               <div id="admin-events-list" class="mt-3 space-y-2.5"></div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-5">
+              <h3 class="text-sm font-bold text-navy-900">Manage Term Activity &amp; UNESCO Observance Calendar</h3>
+              <form id="term-cal-form" class="mt-3 grid gap-3 sm:grid-cols-4">
+                <select id="tc-term" class="rounded-lg border border-slate-300 px-3 py-2 text-xs">
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                  <option value="Term 3">Term 3</option>
+                </select>
+                <input id="tc-date" type="text" required placeholder="e.g., 5 June" class="rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+                <input id="tc-title" type="text" required placeholder="Observance / Activity" class="rounded-lg border border-slate-300 px-3 py-2 text-xs sm:col-span-2" />
+                <button type="submit" class="rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800 sm:col-span-4 sm:w-fit">Add to Term Calendar</button>
+              </form>
+              <div id="admin-term-cal-list" class="mt-3 space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Panel 3B: Achievements & Awards -->
+          <div id="studio-achievements-form" class="studio-panel mt-5 hidden space-y-6">
+            <form id="ach-publish-form" class="space-y-3.5">
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="ach-badge" class="block text-xs font-semibold text-slate-700">Badge / Year &amp; Tag</label>
+                  <input id="ach-badge" type="text" required placeholder="e.g., Feb 2025 • Global Forum" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label for="ach-title" class="block text-xs font-semibold text-slate-700">Award / Milestone Title</label>
+                  <input id="ach-title" type="text" required placeholder="e.g., First Global Youth Forum of UNESCO Clubs" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label for="ach-desc" class="block text-xs font-semibold text-slate-700">Summary</label>
+                <textarea id="ach-desc" rows="2" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="submit" class="rounded-xl bg-unesco-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-unesco-700">Save Achievement</button>
+                <button id="ach-cancel-edit" type="button" class="hidden rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">Cancel Edit</button>
+              </div>
+            </form>
+            <div class="border-t border-slate-100 pt-5">
+              <h3 class="text-sm font-bold text-navy-900">Manage Published Achievements</h3>
+              <div id="admin-achievements-list" class="mt-3 space-y-2.5"></div>
             </div>
           </div>
 
@@ -912,6 +1033,38 @@
               <p class="mt-0.5 text-[11px] text-slate-500">Tap <strong>Edit</strong> on any executive to update their name, bio, or upload their picture, or tap <strong>Delete</strong> to remove duplicates.</p>
               <div id="admin-execs-list" class="mt-3 space-y-2.5"></div>
             </div>
+
+            <div class="border-t border-slate-200 pt-6">
+              <h3 class="text-sm font-bold text-navy-900">Patrons &amp; Staff Advisors</h3>
+              <p class="mt-0.5 text-[11px] text-slate-500">Add or update Faculty Patrons displayed at the top of the Leadership page.</p>
+              <form id="patron-profile-form" class="mt-3 space-y-3">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label for="patron-name" class="block text-xs font-semibold text-slate-700">Full Name</label>
+                    <input id="patron-name" type="text" required placeholder="e.g., Mr. / Mrs. ..." class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label for="patron-role" class="block text-xs font-semibold text-slate-700">Title / Designation</label>
+                    <input id="patron-role" type="text" required placeholder="e.g., Senior Club Patron" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                  </div>
+                </div>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label for="patron-dept" class="block text-xs font-semibold text-slate-700">Department</label>
+                    <input id="patron-dept" type="text" placeholder="e.g., Social Studies Department" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label for="patron-photo" class="block text-xs font-semibold text-slate-700">Photo (optional)</label>
+                    <input id="patron-photo" type="file" accept="image/*" class="mt-1 block w-full text-xs text-slate-600" />
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="submit" class="rounded-xl bg-unesco-600 px-5 py-2 text-xs font-semibold text-white hover:bg-unesco-700">Save Patron / Advisor</button>
+                  <button id="patron-cancel-edit" type="button" class="hidden rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">Cancel Edit</button>
+                </div>
+              </form>
+              <div id="admin-patrons-list" class="mt-3 space-y-2"></div>
+            </div>
           </div>
 
           <!-- Panel 6: Club Info & Social Handles -->
@@ -927,9 +1080,33 @@
                 <input id="info-meeting-venue" type="text" placeholder="e.g., Assembly Hall / Labone SHS" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
               </div>
             </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label for="info-next-meeting-dt" class="block text-xs font-semibold text-slate-700">Next Meeting Date &amp; Time (for Calendar Download)</label>
+                <input id="info-next-meeting-dt" type="datetime-local" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="info-meeting-agenda" class="block text-xs font-semibold text-slate-700">Next Meeting Agenda (optional)</label>
+                <input id="info-meeting-agenda" type="text" placeholder="e.g., Planning World Environment Day &amp; Committee Briefs" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
             <div>
               <label for="info-welcome" class="block text-xs font-semibold text-slate-700">Official Welcome Statement (Home Page)</label>
               <textarea id="info-welcome" rows="3" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+
+            <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+              <div class="flex items-center justify-between gap-2">
+                <label for="info-urgent-enabled" class="flex items-center gap-2 text-xs font-bold text-navy-900">
+                  <input id="info-urgent-enabled" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-unesco-600" />
+                  <span>Show Urgent Notice Banner at Top of Website</span>
+                </label>
+                <select id="info-urgent-style" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs">
+                  <option value="navy">Official Navy &amp; Gold</option>
+                  <option value="alert">Urgent Red Alert</option>
+                </select>
+              </div>
+              <input id="info-urgent-text" type="text" placeholder="e.g., Today's meeting has moved to the Assembly Hall at 2:30 PM." class="mt-2.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs" />
             </div>
 
             <h3 class="border-t border-slate-100 pt-4 text-sm font-bold text-navy-900">Social Media Handles &amp; Links</h3>
@@ -1045,6 +1222,33 @@
   </footer>
 
   <!-- Lightbox Modal -->
+  <!-- RSVP MODAL -->
+  <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-unesco-600">Event RSVP</span>
+          <h3 id="rsvp-modal-title" class="font-display mt-0.5 text-lg font-bold text-navy-900">Confirm Attendance</h3>
+        </div>
+        <button id="rsvp-modal-close" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-navy-900">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <form id="rsvp-form" class="mt-4 space-y-3">
+        <input id="rsvp-event-id" type="hidden" />
+        <div>
+          <label for="rsvp-name" class="block text-xs font-semibold text-slate-700">Full Name</label>
+          <input id="rsvp-name" type="text" required placeholder="e.g., Ama Mensah" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-unesco-600 focus:outline-none" />
+        </div>
+        <div>
+          <label for="rsvp-form-class" class="block text-xs font-semibold text-slate-700">Class / Form (or Guest / Patron)</label>
+          <input id="rsvp-form-class" type="text" required placeholder="e.g., Form 2 Science" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-unesco-600 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-unesco-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-unesco-700">Confirm I'm Attending</button>
+      </form>
+    </div>
+  </div>
+
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/90 p-4 backdrop-blur-sm">
     <div class="relative w-full max-w-3xl">
       <button id="close-lightbox" type="button" class="absolute -top-10 right-0 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20">Close</button>
@@ -1111,14 +1315,42 @@
     const DEFAULT_CLUB_INFO = {
       meeting_time: 'Fridays • After School (Schedule Confirmed Termly)',
       meeting_venue: 'Labone SHS Campus, Accra',
+      meeting_agenda: '',
+      next_meeting_dt: '',
+      urgent_enabled: false,
+      urgent_style: 'navy',
+      urgent_text: '',
       welcome: 'Welcome to the official digital portal of the Labone Senior High School Club for UNESCO. Operating under the guidance of our Faculty Patron and Student Executive Committee in partnership with the Ghana Commission for UNESCO, our club prepares young leaders to build peaceful, sustainable, and innovative communities.'
     };
+
+    const DEFAULT_ACHIEVEMENTS = [
+      { id: 'ach-1', badge: 'Feb 2025 • Global Forum', title: 'First Global Youth Forum of UNESCO Clubs', desc: 'Represented Ghana (18–20 Feb 2025) and contributed directly to the Youth Roadmap for Associations and Clubs for UNESCO 2025–2030.' },
+      { id: 'ach-2', badge: 'APCEIU Visit • Accra', title: 'APCEIU Global Citizenship Showcase', desc: 'Hosted the Asia-Pacific Centre of Education for International Understanding (APCEIU) at Labone SHS to demonstrate student-led GCED learning.' },
+      { id: 'ach-3', badge: '2025 • AIRTAD STEAM', title: 'AIRTAD 2025 STEAM & Innovation', desc: 'Participated alongside UNESCO Ghana in celebrating innovation, STEAM education, and youth empowerment across Accra.' }
+    ];
+
+    const DEFAULT_PATRONS = [
+      { id: 'pat-1', name: 'Faculty Patron / Teacher-in-Charge', role: 'Senior Club Patron', dept: 'Labone Senior High School', img: '' }
+    ];
+
+    const DEFAULT_TERM_CALENDAR = [
+      { id: 'tc-1', term: 'Term 1', date: '21 Sept', title: 'International Day of Peace & New Member Orientation' },
+      { id: 'tc-2', term: 'Term 1', date: '5 Oct', title: 'World Teachers’ Day Appreciation & Club Induction' },
+      { id: 'tc-3', term: 'Term 2', date: '24 Jan', title: 'International Day of Education Forum' },
+      { id: 'tc-4', term: 'Term 2', date: '21 Feb', title: 'International Mother Language Day (Ghanaian Heritage)' },
+      { id: 'tc-5', term: 'Term 3', date: '3 May', title: 'World Press Freedom & Media Literacy Seminar' },
+      { id: 'tc-6', term: 'Term 3', date: '5 June', title: 'World Environment Day & Eco-Garden Action' }
+    ];
 
     let newsList = [...DEFAULT_NEWS];
     let eventsList = [...DEFAULT_EVENTS];
     let mediaList = [];
     let resourcesList = [];
     let execsList = [...DEFAULT_EXECS];
+    let patronsList = [...DEFAULT_PATRONS];
+    let achievementsList = [...DEFAULT_ACHIEVEMENTS];
+    let termCalendarList = [...DEFAULT_TERM_CALENDAR];
+    let eventRsvps = [];
     let publicMembersList = [];
     let socials = { ...DEFAULT_SOCIALS };
     let clubInfo = { ...DEFAULT_CLUB_INFO };
@@ -1129,6 +1361,8 @@
     let editingNewsId = null;
     let editingEventId = null;
     let editingExecId = null;
+    let editingAchId = null;
+    let editingPatronId = null;
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1188,9 +1422,78 @@
       const t = document.getElementById('home-meeting-time');
       const v = document.getElementById('home-meeting-venue');
       const w = document.getElementById('home-welcome-text');
+      const agWrap = document.getElementById('home-meeting-agenda-wrap');
+      const ag = document.getElementById('home-meeting-agenda');
       if (t) t.textContent = clubInfo.meeting_time || DEFAULT_CLUB_INFO.meeting_time;
       if (v) v.textContent = clubInfo.meeting_venue || DEFAULT_CLUB_INFO.meeting_venue;
       if (w) w.textContent = clubInfo.welcome || DEFAULT_CLUB_INFO.welcome;
+      if (agWrap && ag) {
+        if (clubInfo.meeting_agenda && clubInfo.meeting_agenda.trim()) {
+          ag.textContent = clubInfo.meeting_agenda.trim();
+          agWrap.classList.remove('hidden');
+        } else {
+          agWrap.classList.add('hidden');
+        }
+      }
+      const banner = document.getElementById('urgent-banner');
+      const bText = document.getElementById('urgent-banner-text');
+      const bBadge = document.getElementById('urgent-banner-badge');
+      if (banner && bText && bBadge) {
+        if (clubInfo.urgent_enabled && clubInfo.urgent_text && clubInfo.urgent_text.trim() && !sessionStorage.getItem('dismissed_urgent_banner')) {
+          bText.textContent = clubInfo.urgent_text.trim();
+          if (clubInfo.urgent_style === 'alert') {
+            banner.className = 'border-b border-rose-700 bg-rose-700 px-4 py-2.5 text-white';
+            bBadge.className = 'shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-700';
+            bBadge.textContent = 'Urgent';
+          } else {
+            banner.className = 'border-b border-gold-400/40 bg-navy-900 px-4 py-2.5 text-white';
+            bBadge.className = 'shrink-0 rounded-full bg-gold-400 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-navy-950';
+            bBadge.textContent = 'Notice';
+          }
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+    }
+
+    function downloadNextMeetingIcs() {
+      let dt = clubInfo.next_meeting_dt ? new Date(clubInfo.next_meeting_dt) : null;
+      if (!dt || isNaN(dt.getTime())) {
+        dt = new Date();
+        const daysUntilFri = (5 - dt.getDay() + 7) % 7 || 7;
+        dt.setDate(dt.getDate() + daysUntilFri);
+        dt.setHours(15, 0, 0, 0);
+      }
+      const end = new Date(dt.getTime() + 60 * 60 * 1000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const agenda = (clubInfo.meeting_agenda || clubInfo.meeting_time || 'Weekly Club Meeting').replace(/\n/g, ' ');
+      const venue = (clubInfo.meeting_venue || 'Labone SHS Campus, Accra').replace(/\n/g, ' ');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Labone UNESCO//Campus Portal//EN',
+        'BEGIN:VEVENT',
+        `UID:labone-unesco-${Date.now()}@labone-unesco.github.io`,
+        `DTSTAMP:${fmt(new Date())}`,
+        `DTSTART:${fmt(dt)}`,
+        `DTEND:${fmt(end)}`,
+        'SUMMARY:Labone SHS Club for UNESCO Meeting',
+        `LOCATION:${venue}`,
+        `DESCRIPTION:${agenda}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Labone-UNESCO-Meeting.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Calendar invite downloaded!');
     }
 
     function renderNews() {
@@ -1276,39 +1579,215 @@
       });
     }
 
+    function getRsvpCount(eventId) {
+      const c = eventRsvps.filter(r => String(r.event_id) === String(eventId)).length;
+      const ev = eventsList.find(e => String(e.id) === String(eventId));
+      return Math.max(c, (ev && ev.interested) || 0);
+    }
+
+    function hasLocalRsvp(eventId) {
+      try {
+        const arr = JSON.parse(localStorage.getItem('labone_rsvp_ids') || '[]');
+        return arr.includes(String(eventId));
+      } catch (e) { return false; }
+    }
+
     function renderEvents() {
-      const container = document.getElementById('events-list');
-      container.innerHTML = eventsList.map(ev => `
-        <div class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          ${ev.img ? `<img src="${ev.img}" alt="${ev.title}" class="h-40 w-full object-cover" />` : ''}
+      const list = document.getElementById('events-list');
+      list.innerHTML = eventsList.map(ev => {
+        const count = getRsvpCount(ev.id);
+        const attending = hasLocalRsvp(ev.id);
+        return `
+        <div class="classic-card flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          ${ev.img ? `<img src="${ev.img}" alt="${ev.title}" class="h-44 w-full object-cover" />` : ''}
           <div class="flex flex-1 flex-col justify-between p-5">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-navy-900 px-2.5 py-0.5 text-[11px] font-semibold text-white">${ev.category}</span>
-                <span class="text-[11px] font-medium text-slate-500">${formatEventDate(ev.date)}</span>
+                <span class="rounded-full bg-unesco-100 px-2.5 py-0.5 text-[11px] font-bold text-unesco-700">${ev.category}</span>
+                <span class="text-xs font-semibold text-gold-600">${formatEventDate(ev.date)}</span>
               </div>
               <h3 class="mt-3 text-base font-bold text-navy-900">${ev.title}</h3>
-              <p class="mt-1 text-[11px] font-semibold text-unesco-600">${ev.venue || 'Labone SHS'}</p>
-              <p class="mt-2 text-xs leading-relaxed text-slate-600">${ev.desc}</p>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600">${ev.desc}</p>
             </div>
-            <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-              <span class="text-xs font-medium text-slate-500">${ev.interested || 0} interested</span>
-              <button type="button" data-ev-rsvp="${ev.id}" class="rsvp-btn rounded-lg bg-slate-50 px-3 py-1 text-xs font-semibold text-navy-900 ring-1 ring-slate-300 hover:bg-unesco-600 hover:text-white hover:ring-unesco-600">I'm Attending</button>
+            <div class="mt-4 space-y-3 border-t border-slate-100 pt-3">
+              <div class="flex items-center justify-between gap-2 text-xs font-medium text-slate-500">
+                <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="h-3.5 w-3.5 text-unesco-600"></i>${ev.venue}</span>
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-navy-900">${count} Attending</span>
+              </div>
+              <button type="button" data-rsvp-ev-id="${ev.id}" data-rsvp-ev-title="${ev.title}" class="rsvp-open-btn w-full rounded-xl px-3.5 py-2 text-xs font-semibold transition ${attending ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' : 'bg-navy-900 text-white hover:bg-navy-800'}">
+                ${attending ? 'Attending ✓' : "I'm Attending (RSVP)"}
+              </button>
             </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      list.querySelectorAll('.rsvp-open-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('rsvp-event-id').value = btn.dataset.rsvpEvId;
+          document.getElementById('rsvp-modal-title').textContent = btn.dataset.rsvpEvTitle || 'Confirm Attendance';
+          const modal = document.getElementById('rsvp-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+
+      renderAdminEvents();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderTermCalendar() {
+      const grid = document.getElementById('term-calendar-grid');
+      if (grid) {
+        const terms = ['Term 1', 'Term 2', 'Term 3'];
+        grid.innerHTML = terms.map(term => {
+          const items = termCalendarList.filter(i => i.term === term);
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <span class="inline-block rounded-full bg-navy-900 px-3 py-0.5 text-[11px] font-bold text-gold-400">${term}</span>
+              <div class="mt-4 space-y-3">
+                ${items.length ? items.map(it => `
+                  <div class="flex items-start gap-2.5 border-b border-slate-100 pb-2.5 last:border-0 last:pb-0 text-xs">
+                    <span class="shrink-0 rounded-md bg-unesco-100 px-2 py-0.5 font-bold text-unesco-700">${it.date}</span>
+                    <span class="font-medium text-navy-900">${it.title}</span>
+                  </div>
+                `).join('') : '<p class="text-xs text-slate-400">No entries for this term yet.</p>'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      renderAdminTermCalendar();
+    }
+
+    function renderAdminTermCalendar() {
+      const box = document.getElementById('admin-term-cal-list');
+      if (!box) return;
+      box.innerHTML = termCalendarList.map((it, idx) => `
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+          <div class="min-w-0 flex-1 truncate"><span class="font-bold text-unesco-700">${it.term} • ${it.date}</span> — <span class="text-navy-900">${it.title}</span></div>
+          <button type="button" data-del-tc-idx="${idx}" class="del-tc-btn rounded-lg border border-rose-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Delete</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('.del-tc-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.delTcIdx);
+          termCalendarList.splice(idx, 1);
+          if (sb) await sb.from('settings').upsert([{ id: 'term_calendar', value: termCalendarList }], { onConflict: 'id' });
+          renderTermCalendar();
+          showToast('Removed from Term Calendar.');
+        });
+      });
+    }
+
+    function renderAchievements() {
+      const grid = document.getElementById('achievements-grid');
+      if (grid) {
+        grid.innerHTML = achievementsList.map(a => `
+          <div class="classic-card rounded-2xl border border-white/10 border-t-4 border-t-gold-400 bg-navy-900 p-6 text-white shadow-lg">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-unesco-600/40 px-3 py-1 text-xs font-semibold text-sky-200">${a.badge}</span>
+            <h3 class="mt-4 text-lg font-bold">${a.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">${a.desc}</p>
+          </div>
+        `).join('');
+      }
+      renderAdminAchievements();
+    }
+
+    function renderAdminAchievements() {
+      const box = document.getElementById('admin-achievements-list');
+      if (!box) return;
+      box.innerHTML = achievementsList.map((a, idx) => `
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-bold text-navy-900">${a.title}</div>
+            <div class="truncate text-slate-500">${a.badge}</div>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" data-edit-ach-idx="${idx}" class="edit-ach-btn rounded-lg border border-navy-900/20 bg-white px-3 py-1.5 text-[11px] font-semibold text-navy-900 hover:bg-slate-100">Edit</button>
+            <button type="button" data-del-ach-idx="${idx}" class="del-ach-btn rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Delete</button>
           </div>
         </div>
       `).join('');
-      container.querySelectorAll('.rsvp-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const ev = eventsList.find(e => e.id === btn.dataset.evRsvp);
-          if (!ev) return;
-          ev.interested = (ev.interested || 0) + 1;
-          renderEvents();
-          showToast(`RSVP noted for "${ev.title}"!`);
-          if (sb) { try { await sb.from('events').update({ interested: ev.interested }).eq('id', ev.id); } catch (e) {} }
+      box.querySelectorAll('.edit-ach-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const a = achievementsList[Number(btn.dataset.editAchIdx)];
+          if (!a) return;
+          editingAchId = a.id;
+          document.getElementById('ach-badge').value = a.badge || '';
+          document.getElementById('ach-title').value = a.title || '';
+          document.getElementById('ach-desc').value = a.desc || '';
+          document.getElementById('ach-cancel-edit').classList.remove('hidden');
+          showToast(`Editing "${a.title}"`);
         });
       });
-      renderAdminEvents();
+      box.querySelectorAll('.del-ach-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.delAchIdx);
+          if (!confirm('Delete this achievement?')) return;
+          achievementsList.splice(idx, 1);
+          if (sb) await sb.from('settings').upsert([{ id: 'achievements', value: achievementsList }], { onConflict: 'id' });
+          renderAchievements();
+          showToast('Achievement deleted.');
+        });
+      });
+    }
+
+    function renderPatrons() {
+      const grid = document.getElementById('patrons-grid');
+      if (grid) {
+        grid.innerHTML = patronsList.map(p => `
+          <div class="classic-card flex items-center gap-4 rounded-2xl border border-gold-400/40 bg-white p-5 shadow-sm">
+            ${p.img
+              ? `<img src="${p.img}" alt="${p.name}" class="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-gold-400/60" />`
+              : `<div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-navy-900 font-bold text-gold-400">${(p.name || 'P').slice(0,2).toUpperCase()}</div>`}
+            <div class="min-w-0">
+              <span class="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">${p.role || 'Club Patron'}</span>
+              <h3 class="mt-1 truncate text-sm font-bold text-navy-900">${p.name}</h3>
+              ${p.dept ? `<p class="truncate text-xs text-slate-600">${p.dept}</p>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+      renderAdminPatrons();
+    }
+
+    function renderAdminPatrons() {
+      const box = document.getElementById('admin-patrons-list');
+      if (!box) return;
+      box.innerHTML = patronsList.map((p, idx) => `
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-bold text-navy-900">${p.name} <span class="ml-1 text-amber-700">(${p.role})</span></div>
+            <div class="truncate text-slate-500">${p.dept || ''}</div>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" data-edit-pat-idx="${idx}" class="edit-pat-btn rounded-lg border border-navy-900/20 bg-white px-3 py-1.5 text-[11px] font-semibold text-navy-900 hover:bg-slate-100">Edit</button>
+            <button type="button" data-del-pat-idx="${idx}" class="del-pat-btn rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Delete</button>
+          </div>
+        </div>
+      `).join('');
+      box.querySelectorAll('.edit-pat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = patronsList[Number(btn.dataset.editPatIdx)];
+          if (!p) return;
+          editingPatronId = p.id;
+          document.getElementById('patron-name').value = p.name || '';
+          document.getElementById('patron-role').value = p.role || '';
+          document.getElementById('patron-dept').value = p.dept || '';
+          document.getElementById('patron-cancel-edit').classList.remove('hidden');
+        });
+      });
+      box.querySelectorAll('.del-pat-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.delPatIdx);
+          if (!confirm('Remove this patron?')) return;
+          patronsList.splice(idx, 1);
+          if (sb) await sb.from('settings').upsert([{ id: 'patrons', value: patronsList }], { onConflict: 'id' });
+          renderPatrons();
+          showToast('Patron removed.');
+        });
+      });
     }
 
     function renderAdminEvents() {
@@ -1321,7 +1800,7 @@
       box.innerHTML = eventsList.map((ev, idx) => `
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
           <div class="min-w-0 flex-1">
-            <div class="truncate font-bold text-navy-900">${ev.title} <span class="ml-1 rounded-full bg-unesco-100 px-2 py-0.5 text-[10px] font-semibold text-unesco-700">${ev.category}</span></div>
+            <div class="truncate font-bold text-navy-900">${ev.title} <span class="ml-1 rounded-full bg-unesco-100 px-2 py-0.5 text-[10px] font-semibold text-unesco-700">${ev.category}</span> <span class="ml-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">${getRsvpCount(ev.id)} RSVPs</span></div>
             <div class="truncate text-slate-500">${formatEventDate(ev.date)} • ${ev.venue || 'Labone SHS'}</div>
           </div>
           <div class="flex shrink-0 items-center gap-2">
@@ -1685,6 +2164,9 @@
       renderClubInfo();
       renderNews();
       renderEvents();
+      renderAchievements();
+      renderPatrons();
+      renderTermCalendar();
       renderGallery();
       renderResources();
       renderExecutives();
@@ -1810,6 +2292,11 @@
           document.getElementById('admin-user-email').textContent = data.user.email || 'Executive';
           document.getElementById('info-meeting-time').value = clubInfo.meeting_time || '';
           document.getElementById('info-meeting-venue').value = clubInfo.meeting_venue || '';
+          document.getElementById('info-meeting-agenda').value = clubInfo.meeting_agenda || '';
+          document.getElementById('info-next-meeting-dt').value = clubInfo.next_meeting_dt || '';
+          document.getElementById('info-urgent-enabled').checked = Boolean(clubInfo.urgent_enabled);
+          document.getElementById('info-urgent-style').value = clubInfo.urgent_style || 'navy';
+          document.getElementById('info-urgent-text').value = clubInfo.urgent_text || '';
           document.getElementById('info-welcome').value = clubInfo.welcome || '';
           document.getElementById('soc-ig').value = socials.ig || '';
           document.getElementById('soc-ig-url').value = socials.ig_url || '';
@@ -2048,12 +2535,134 @@
         }
       });
 
+      // Urgent banner close & Calendar download
+      document.getElementById('urgent-banner-close').addEventListener('click', () => {
+        sessionStorage.setItem('dismissed_urgent_banner', '1');
+        document.getElementById('urgent-banner').classList.add('hidden');
+      });
+      document.getElementById('add-meeting-cal-btn').addEventListener('click', downloadNextMeetingIcs);
+
+      // RSVP Modal
+      document.getElementById('rsvp-modal-close').addEventListener('click', () => {
+        const m = document.getElementById('rsvp-modal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const event_id = String(document.getElementById('rsvp-event-id').value);
+        const name = document.getElementById('rsvp-name').value.trim();
+        const form = document.getElementById('rsvp-form-class').value.trim();
+        if (!name || !form) return;
+        const row = { event_id, name, form };
+        if (sb) {
+          const { data, error } = await sb.from('event_rsvps').insert([row]).select();
+          if (error) { showToast('Could not save RSVP: ' + error.message); return; }
+          if (data && data[0]) eventRsvps.push(data[0]);
+          else eventRsvps.push(row);
+        } else {
+          eventRsvps.push(row);
+        }
+        try {
+          const arr = JSON.parse(localStorage.getItem('labone_rsvp_ids') || '[]');
+          if (!arr.includes(event_id)) { arr.push(event_id); localStorage.setItem('labone_rsvp_ids', JSON.stringify(arr)); }
+        } catch (err) {}
+        e.target.reset();
+        const m = document.getElementById('rsvp-modal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+        renderEvents();
+        showToast('Attendance confirmed!');
+      });
+
+      // Term Calendar Admin Form
+      document.getElementById('term-cal-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const item = {
+          id: 'tc-' + Date.now(),
+          term: document.getElementById('tc-term').value,
+          date: document.getElementById('tc-date').value.trim(),
+          title: document.getElementById('tc-title').value.trim()
+        };
+        if (!item.date || !item.title) return;
+        termCalendarList.push(item);
+        if (sb) await sb.from('settings').upsert([{ id: 'term_calendar', value: termCalendarList }], { onConflict: 'id' });
+        e.target.reset();
+        renderTermCalendar();
+        showToast('Added to Term Calendar!');
+      });
+
+      // Achievements Admin Form
+      document.getElementById('ach-cancel-edit').addEventListener('click', () => {
+        editingAchId = null;
+        document.getElementById('ach-publish-form').reset();
+        document.getElementById('ach-cancel-edit').classList.add('hidden');
+      });
+      document.getElementById('ach-publish-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const row = {
+          id: editingAchId || ('ach-' + Date.now()),
+          badge: document.getElementById('ach-badge').value.trim(),
+          title: document.getElementById('ach-title').value.trim(),
+          desc: document.getElementById('ach-desc').value.trim()
+        };
+        if (editingAchId) {
+          const idx = achievementsList.findIndex(x => x.id === editingAchId);
+          if (idx >= 0) achievementsList[idx] = row;
+        } else {
+          achievementsList.unshift(row);
+        }
+        if (sb) await sb.from('settings').upsert([{ id: 'achievements', value: achievementsList }], { onConflict: 'id' });
+        editingAchId = null;
+        document.getElementById('ach-cancel-edit').classList.add('hidden');
+        e.target.reset();
+        renderAchievements();
+        showToast('Achievement saved!');
+      });
+
+      // Patrons Admin Form
+      document.getElementById('patron-cancel-edit').addEventListener('click', () => {
+        editingPatronId = null;
+        document.getElementById('patron-profile-form').reset();
+        document.getElementById('patron-cancel-edit').classList.add('hidden');
+      });
+      document.getElementById('patron-profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('patron-name').value.trim();
+        const role = document.getElementById('patron-role').value.trim();
+        const dept = document.getElementById('patron-dept').value.trim();
+        const file = document.getElementById('patron-photo').files[0];
+        let img = '';
+        if (editingPatronId) {
+          const existing = patronsList.find(p => p.id === editingPatronId);
+          if (existing && existing.img) img = existing.img;
+        }
+        if (file) img = await uploadToStorage(file, 'patrons');
+        const row = { id: editingPatronId || ('pat-' + Date.now()), name, role, dept, img };
+        if (editingPatronId) {
+          const idx = patronsList.findIndex(p => p.id === editingPatronId);
+          if (idx >= 0) patronsList[idx] = row;
+        } else {
+          patronsList.push(row);
+        }
+        if (sb) await sb.from('settings').upsert([{ id: 'patrons', value: patronsList }], { onConflict: 'id' });
+        editingPatronId = null;
+        document.getElementById('patron-cancel-edit').classList.add('hidden');
+        e.target.reset();
+        renderPatrons();
+        showToast('Patron profile saved!');
+      });
+
       // Club Info & Socials
       document.getElementById('studio-settings-form').addEventListener('submit', async (e) => {
         e.preventDefault();
+        sessionStorage.removeItem('dismissed_urgent_banner');
         clubInfo = {
           meeting_time: document.getElementById('info-meeting-time').value.trim() || DEFAULT_CLUB_INFO.meeting_time,
           meeting_venue: document.getElementById('info-meeting-venue').value.trim() || DEFAULT_CLUB_INFO.meeting_venue,
+          meeting_agenda: document.getElementById('info-meeting-agenda').value.trim(),
+          next_meeting_dt: document.getElementById('info-next-meeting-dt').value.trim(),
+          urgent_enabled: document.getElementById('info-urgent-enabled').checked,
+          urgent_style: document.getElementById('info-urgent-style').value,
+          urgent_text: document.getElementById('info-urgent-text').value.trim(),
           welcome: document.getElementById('info-welcome').value.trim() || DEFAULT_CLUB_INFO.welcome
         };
         socials = {
@@ -2283,7 +2892,7 @@
         refreshAuthUI();
         (async () => {
           try {
-            const [nRes, eRes, mRes, exRes, sRes, ciRes, cRes, pmRes, rRes] = await Promise.all([
+            const [nRes, eRes, mRes, exRes, sRes, ciRes, cRes, pmRes, rRes, achRes, patRes, tcRes, rsvpRes] = await Promise.all([
               sb.from('news').select('*').order('created_at', { ascending: false }),
               sb.from('events').select('*').order('created_at', { ascending: false }),
               sb.from('media').select('*').order('created_at', { ascending: false }),
@@ -2292,7 +2901,11 @@
               sb.from('settings').select('*').eq('id', 'club_info').maybeSingle(),
               sb.from('members').select('id', { count: 'exact', head: true }),
               sb.from('public_members').select('*').order('name', { ascending: true }),
-              sb.from('resources').select('*').order('created_at', { ascending: false })
+              sb.from('resources').select('*').order('created_at', { ascending: false }),
+              sb.from('settings').select('*').eq('id', 'achievements').maybeSingle(),
+              sb.from('settings').select('*').eq('id', 'patrons').maybeSingle(),
+              sb.from('settings').select('*').eq('id', 'term_calendar').maybeSingle(),
+              sb.from('event_rsvps').select('*')
             ]);
             if (nRes.data && nRes.data.length) { newsList = nRes.data; renderNews(); }
             if (eRes.data && eRes.data.length) { eventsList = eRes.data; renderEvents(); }
@@ -2302,6 +2915,10 @@
             if (ciRes.data && ciRes.data.value) { clubInfo = { ...DEFAULT_CLUB_INFO, ...ciRes.data.value }; renderClubInfo(); }
             if (rRes && rRes.data) { resourcesList = rRes.data; renderResources(); }
             if (pmRes && pmRes.data) { publicMembersList = pmRes.data; renderPublicMembers(); }
+            if (achRes && achRes.data && Array.isArray(achRes.data.value)) { achievementsList = achRes.data.value; renderAchievements(); }
+            if (patRes && patRes.data && Array.isArray(patRes.data.value)) { patronsList = patRes.data.value; renderPatrons(); }
+            if (tcRes && tcRes.data && Array.isArray(tcRes.data.value)) { termCalendarList = tcRes.data.value; renderTermCalendar(); }
+            if (rsvpRes && rsvpRes.data) { eventRsvps = rsvpRes.data; renderEvents(); }
             if (typeof cRes.count === 'number') {
               sessionSignups = cRes.count;
               document.getElementById('member-count-display').textContent = String(sessionSignups);
