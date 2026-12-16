@@ -564,36 +564,48 @@
           </form>
 
           <!-- Form 4: Add / Update Executive -->
-          <form id="studio-execs-form" class="studio-panel mt-5 hidden space-y-3.5">
-            <div class="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label for="exec-role" class="block text-xs font-semibold text-slate-700">Role</label>
-                <select id="exec-role" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                  <option value="Club President">Club President</option>
-                  <option value="Vice President">Vice President</option>
-                  <option value="Secretary">Secretary</option>
-                  <option value="PRO (Public Relations Officer)">PRO (Public Relations Officer)</option>
-                  <option value="Treasurer">Treasurer</option>
-                  <option value="Student Coordinator">Student Coordinator</option>
-                  <option value="Organiser">Organiser</option>
-                  <option value="Club Patron (Faculty)">Club Patron (Faculty)</option>
-                </select>
+          <div id="studio-execs-form" class="studio-panel mt-5 hidden space-y-6">
+            <form id="exec-profile-form" class="space-y-3.5">
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="exec-role" class="block text-xs font-semibold text-slate-700">Role</label>
+                  <select id="exec-role" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                    <option value="Club President">Club President</option>
+                    <option value="Vice President">Vice President</option>
+                    <option value="Secretary">Secretary</option>
+                    <option value="PRO (Public Relations Officer)">PRO (Public Relations Officer)</option>
+                    <option value="Communications &amp; Media Lead">Communications &amp; Media Lead</option>
+                    <option value="Treasurer">Treasurer</option>
+                    <option value="Student Coordinator">Student Coordinator</option>
+                    <option value="Organiser">Organiser</option>
+                    <option value="Club Patron (Faculty)">Club Patron (Faculty)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="exec-name" class="block text-xs font-semibold text-slate-700">Full Name</label>
+                  <input id="exec-name" type="text" required placeholder="Executive's full name" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                </div>
               </div>
               <div>
-                <label for="exec-name" class="block text-xs font-semibold text-slate-700">Full Name</label>
-                <input id="exec-name" type="text" required placeholder="Executive's full name" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <label for="exec-bio" class="block text-xs font-semibold text-slate-700">Form / Programme &amp; Duties</label>
+                <input id="exec-bio" type="text" required placeholder="e.g., Form 3 General Science • Leads club strategy" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
               </div>
+              <div>
+                <label for="exec-photo" class="block text-xs font-semibold text-slate-700">Executive Photo (optional — upload to add or replace photo)</label>
+                <input id="exec-photo" type="file" accept="image/*" class="mt-1 block w-full text-xs text-slate-600" />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="submit" class="rounded-xl bg-navy-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-navy-800">Save Executive Profile</button>
+                <button id="exec-cancel-edit" type="button" class="hidden rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">Cancel Edit</button>
+              </div>
+            </form>
+
+            <div class="border-t border-slate-100 pt-5">
+              <h3 class="text-sm font-bold text-navy-900">Current Executives (Edit Photo/Details or Remove Duplicates)</h3>
+              <p class="mt-0.5 text-[11px] text-slate-500">Tap <strong>Edit</strong> on any executive to update their name, bio, or upload their picture, or tap <strong>Delete</strong> to remove duplicates.</p>
+              <div id="admin-execs-list" class="mt-3 space-y-2.5"></div>
             </div>
-            <div>
-              <label for="exec-bio" class="block text-xs font-semibold text-slate-700">Form / Programme &amp; Duties</label>
-              <input id="exec-bio" type="text" required placeholder="e.g., Form 3 General Science • Leads club strategy" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label for="exec-photo" class="block text-xs font-semibold text-slate-700">Executive Photo (optional)</label>
-              <input id="exec-photo" type="file" accept="image/*" class="mt-1 block w-full text-xs text-slate-600" />
-            </div>
-            <button type="submit" class="rounded-xl bg-navy-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-navy-800">Save Executive Profile</button>
-          </form>
+          </div>
 
           <!-- Form 5: Social Handles -->
           <form id="studio-settings-form" class="studio-panel mt-5 hidden space-y-3.5">
@@ -622,12 +634,35 @@
             <button type="submit" class="rounded-xl bg-unesco-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-unesco-700">Save Social Handles</button>
           </form>
 
-          <!-- Panel 6: Member Sign-Ups (Executives Only) -->
+          <!-- Panel 6: Member Approvals & Club Roster (Executives Only) -->
           <div id="studio-members-form" class="studio-panel mt-5 hidden">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-navy-900">Student Membership Applications</h3>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-navy-900">Membership Approvals &amp; Club Roster</h3>
+                <p class="text-[11px] text-slate-500">Approve new sign-ups and view all official club members by name and class.</p>
+              </div>
               <button id="refresh-members-btn" type="button" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-navy-900 hover:bg-slate-200">Refresh List</button>
             </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
+              <button type="button" data-member-view="pending" class="member-view-btn rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white">
+                Pending Approvals (<span id="pending-count-badge">0</span>)
+              </button>
+              <button type="button" data-member-view="approved" class="member-view-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">
+                Club Members Roster (<span id="approved-count-badge">0</span>)
+              </button>
+            </div>
+
+            <div class="mt-3 flex flex-wrap gap-2">
+              <input id="member-search-input" type="text" placeholder="Search by name, programme, or contact..." class="min-w-[200px] flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:border-unesco-600 focus:outline-none" />
+              <select id="member-form-filter" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:border-unesco-600 focus:outline-none">
+                <option value="all">All Classes / Forms</option>
+                <option value="Form 1">Form 1</option>
+                <option value="Form 2">Form 2</option>
+                <option value="Form 3">Form 3</option>
+              </select>
+            </div>
+
             <div id="admin-members-list" class="mt-4 space-y-2.5"></div>
           </div>
         </div>
@@ -893,7 +928,74 @@
           <p class="mt-1.5 text-xs leading-relaxed text-slate-600">${ex.bio}</p>
         </div>
       `).join('');
+      renderAdminExecs();
       if (window.lucide) lucide.createIcons();
+    }
+
+    let editingExecId = null;
+    function renderAdminExecs() {
+      const box = document.getElementById('admin-execs-list');
+      if (!box) return;
+      if (!execsList.length) {
+        box.innerHTML = '<p class="text-xs text-slate-500">No executives saved yet.</p>';
+        return;
+      }
+      box.innerHTML = execsList.map((ex, idx) => `
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+          <div class="flex min-w-0 items-center gap-3">
+            ${ex.photo
+              ? `<img src="${ex.photo}" alt="${ex.name}" class="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-unesco-600" />`
+              : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-900 text-sky-300"><i data-lucide="user" class="h-4 w-4"></i></div>`}
+            <div class="min-w-0">
+              <div class="truncate font-bold text-navy-900">${ex.name} <span class="ml-1 rounded-full bg-unesco-100 px-2 py-0.5 text-[10px] font-semibold text-unesco-700">${ex.role}</span></div>
+              <div class="truncate text-slate-600">${ex.bio || ''}</div>
+            </div>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" data-edit-exec-idx="${idx}" class="edit-exec-btn rounded-lg border border-navy-900/20 bg-white px-3 py-1.5 text-[11px] font-semibold text-navy-900 hover:bg-slate-100">Edit / Add Photo</button>
+            <button type="button" data-del-exec-idx="${idx}" class="del-exec-btn rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('.edit-exec-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ex = execsList[Number(btn.dataset.editExecIdx)];
+          if (!ex) return;
+          editingExecId = ex.id || null;
+          const roleSel = document.getElementById('exec-role');
+          if (![...roleSel.options].some(o => o.value === ex.role)) {
+            const opt = document.createElement('option');
+            opt.value = ex.role;
+            opt.textContent = ex.role;
+            roleSel.appendChild(opt);
+          }
+          roleSel.value = ex.role;
+          document.getElementById('exec-name').value = ex.name || '';
+          document.getElementById('exec-bio').value = ex.bio || '';
+          document.getElementById('exec-cancel-edit').classList.remove('hidden');
+          document.getElementById('exec-profile-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          showToast(`Editing ${ex.name} — upload a photo or edit details, then tap Save.`);
+        });
+      });
+
+      box.querySelectorAll('.del-exec-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.delExecIdx);
+          const ex = execsList[idx];
+          if (!ex) return;
+          if (sb && ex.id) {
+            const { error } = await sb.from('executives').delete().eq('id', ex.id);
+            if (error) { showToast('Could not delete: ' + error.message); return; }
+          } else if (sb && ex.role) {
+            const { error } = await sb.from('executives').delete().eq('role', ex.role).eq('name', ex.name);
+            if (error) { showToast('Could not delete: ' + error.message); return; }
+          }
+          execsList.splice(idx, 1);
+          renderExecutives();
+          showToast(`Removed ${ex.name}.`);
+        });
+      });
     }
 
     function renderSocials() {
@@ -990,13 +1092,16 @@
         };
         if (!row.name) return;
         if (sb) {
-          const { error } = await sb.from('members').insert([row]);
+          let { error } = await sb.from('members').insert([{ ...row, status: 'pending' }]);
+          if (error && error.message && error.message.toLowerCase().includes('status')) {
+            ({ error } = await sb.from('members').insert([row]));
+          }
           if (error) { showToast('Could not submit: ' + error.message); return; }
         }
         sessionSignups += 1;
         document.getElementById('member-count-display').textContent = String(sessionSignups);
         e.target.reset();
-        showToast(`Welcome to Labone UNESCO, ${row.name}!`);
+        showToast(`Application sent to the Executives for approval, ${row.name}!`);
       });
 
       // Executive Auth & Live Publishing
@@ -1122,8 +1227,14 @@
         }
       });
 
+      document.getElementById('exec-cancel-edit').addEventListener('click', () => {
+        editingExecId = null;
+        document.getElementById('exec-profile-form').reset();
+        document.getElementById('exec-cancel-edit').classList.add('hidden');
+      });
+
       // Update Executive Profile (Executives Only)
-      document.getElementById('studio-execs-form').addEventListener('submit', async (e) => {
+      document.getElementById('exec-profile-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const role = document.getElementById('exec-role').value;
         const name = document.getElementById('exec-name').value.trim();
@@ -1131,18 +1242,35 @@
         const file = document.getElementById('exec-photo').files[0];
         try {
           let photo = '';
-          if (file) photo = await uploadToStorage(file);
-          const idx = execsList.findIndex(x => x.role === role);
-          const row = { role, name, bio, photo: photo || (idx >= 0 ? execsList[idx].photo : '') };
-          if (sb) {
-            const { error } = await sb.from('executives').upsert([row], { onConflict: 'role' });
-            if (error) throw error;
+          if (file) {
+            showToast('Uploading photo...');
+            photo = await uploadToStorage(file);
           }
-          if (idx >= 0) execsList[idx] = row;
+          const idx = editingExecId
+            ? execsList.findIndex(x => String(x.id) === String(editingExecId))
+            : execsList.findIndex(x => x.role === role);
+          const existing = idx >= 0 ? execsList[idx] : null;
+          const row = { role, name, bio, photo: photo || (existing ? existing.photo : '') };
+
+          if (sb) {
+            const targetId = editingExecId || (existing && existing.id ? existing.id : null);
+            if (targetId) {
+              const { error } = await sb.from('executives').update(row).eq('id', targetId);
+              if (error) throw error;
+              row.id = targetId;
+            } else {
+              const { data, error } = await sb.from('executives').insert([row]).select();
+              if (error) throw error;
+              if (data && data[0]) row.id = data[0].id;
+            }
+          }
+          if (idx >= 0) execsList[idx] = { ...existing, ...row };
           else execsList.push(row);
+          editingExecId = null;
+          document.getElementById('exec-cancel-edit').classList.add('hidden');
           renderExecutives();
           e.target.reset();
-          showToast(`Updated ${role}!`);
+          showToast(`Saved ${name} (${role})!`);
         } catch (err) {
           showToast(err.message || 'Could not save executive.');
         }
@@ -1165,6 +1293,118 @@
         showToast('Social handles updated!');
       });
 
+      let adminMembersCache = [];
+      let activeMemberView = 'pending';
+
+      function renderAdminMembersList() {
+        const box = document.getElementById('admin-members-list');
+        const query = (document.getElementById('member-search-input').value || '').trim().toLowerCase();
+        const formFilter = document.getElementById('member-form-filter').value;
+
+        const pending = adminMembersCache.filter(m => (m.status || 'pending') === 'pending');
+        const approved = adminMembersCache.filter(m => m.status === 'approved');
+
+        document.getElementById('pending-count-badge').textContent = String(pending.length);
+        document.getElementById('approved-count-badge').textContent = String(approved.length);
+
+        const source = activeMemberView === 'approved' ? approved : pending;
+        const filtered = source.filter(m => {
+          const matchesForm = formFilter === 'all' || (m.form || '') === formFilter;
+          const hay = `${m.name || ''} ${m.form || ''} ${m.track || ''} ${m.interest || ''} ${m.contact || ''}`.toLowerCase();
+          return matchesForm && (!query || hay.includes(query));
+        });
+
+        if (!filtered.length) {
+          box.innerHTML = activeMemberView === 'approved'
+            ? '<p class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">No approved club members match this filter yet. Approve pending sign-ups to add them to the roster.</p>'
+            : '<p class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">No pending membership applications right now.</p>';
+          return;
+        }
+
+        if (activeMemberView === 'approved') {
+          box.innerHTML = `
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-navy-900 text-white">
+                  <tr>
+                    <th class="px-3.5 py-2.5 font-semibold">#</th>
+                    <th class="px-3.5 py-2.5 font-semibold">Full Name</th>
+                    <th class="px-3.5 py-2.5 font-semibold">Class / Form</th>
+                    <th class="px-3.5 py-2.5 font-semibold">Programme</th>
+                    <th class="px-3.5 py-2.5 font-semibold">Interest</th>
+                    <th class="px-3.5 py-2.5 font-semibold">Contact</th>
+                    <th class="px-3.5 py-2.5 text-right font-semibold">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                  ${filtered.map((m, idx) => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3.5 py-2.5 text-slate-400">${idx + 1}</td>
+                      <td class="px-3.5 py-2.5 font-bold text-navy-900">${m.name || 'Student'}</td>
+                      <td class="px-3.5 py-2.5"><span class="rounded-full bg-unesco-100 px-2 py-0.5 font-semibold text-unesco-700">${m.form || '-'}</span></td>
+                      <td class="px-3.5 py-2.5 text-slate-700">${m.track || '-'}</td>
+                      <td class="px-3.5 py-2.5 text-slate-600">${m.interest || '-'}</td>
+                      <td class="px-3.5 py-2.5 text-slate-600">${m.contact || '-'}</td>
+                      <td class="px-3.5 py-2.5 text-right">
+                        <button type="button" data-decline-id="${m.id}" class="decline-member-btn rounded-lg border border-rose-200 px-2.5 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Remove</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          box.innerHTML = filtered.map(m => `
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-bold text-navy-900">${m.name || 'Student'}</span>
+                  <span class="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">Pending</span>
+                </div>
+                <span class="rounded-full bg-unesco-100 px-2.5 py-0.5 font-semibold text-unesco-700">${m.form || ''} • ${m.track || ''}</span>
+              </div>
+              <div class="mt-1.5 text-slate-600">Interest: <strong>${m.interest || ''}</strong> • Contact: <strong>${m.contact || ''}</strong></div>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button type="button" data-approve-id="${m.id}" class="approve-member-btn rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-emerald-700">Approve Member</button>
+                <button type="button" data-decline-id="${m.id}" class="decline-member-btn rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Decline</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        box.querySelectorAll('.approve-member-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.approveId;
+            if (!sb) return;
+            const { error } = await sb.from('members').update({ status: 'approved' }).eq('id', id);
+            if (error) {
+              showToast('Run the member approval SQL update in Supabase first: ' + error.message);
+              return;
+            }
+            const item = adminMembersCache.find(x => String(x.id) === String(id));
+            if (item) item.status = 'approved';
+            renderAdminMembersList();
+            showToast('Member approved and added to Club Roster!');
+          });
+        });
+
+        box.querySelectorAll('.decline-member-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.declineId;
+            if (!sb) return;
+            const { error } = await sb.from('members').delete().eq('id', id);
+            if (error) {
+              showToast('Could not remove: ' + error.message);
+              return;
+            }
+            adminMembersCache = adminMembersCache.filter(x => String(x.id) !== String(id));
+            renderAdminMembersList();
+            showToast('Record removed.');
+          });
+        });
+      }
+
       async function loadAdminMembers() {
         const box = document.getElementById('admin-members-list');
         if (!sb) {
@@ -1176,21 +1416,24 @@
           box.innerHTML = `<p class="text-xs text-rose-600">${error.message}</p>`;
           return;
         }
-        if (!data || !data.length) {
-          box.innerHTML = '<p class="text-xs text-slate-500">No student sign-ups yet.</p>';
-          return;
-        }
-        box.innerHTML = data.map(m => `
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-navy-900">${m.name || 'Student'}</span>
-              <span class="rounded-full bg-unesco-100 px-2.5 py-0.5 font-semibold text-unesco-700">${m.form || ''} • ${m.track || ''}</span>
-            </div>
-            <div class="mt-1 text-slate-600">Interest: <strong>${m.interest || ''}</strong></div>
-            <div class="mt-0.5 text-slate-600">Contact: <strong>${m.contact || ''}</strong></div>
-          </div>
-        `).join('');
+        adminMembersCache = data || [];
+        renderAdminMembersList();
       }
+
+      document.querySelectorAll('.member-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMemberView = btn.dataset.memberView;
+          document.querySelectorAll('.member-view-btn').forEach(b => {
+            const active = b.dataset.memberView === activeMemberView;
+            b.className = active
+              ? 'member-view-btn rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white'
+              : 'member-view-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700';
+          });
+          renderAdminMembersList();
+        });
+      });
+      document.getElementById('member-search-input').addEventListener('input', renderAdminMembersList);
+      document.getElementById('member-form-filter').addEventListener('change', renderAdminMembersList);
       document.getElementById('refresh-members-btn').addEventListener('click', loadAdminMembers);
 
       // Load live data from Supabase
