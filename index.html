@@ -10,6 +10,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://labone-unesco.github.io/" />
   <link rel="canonical" href="https://labone-unesco.github.io/" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://labone-unesco.github.io/favicon.png" />
+  <link rel="apple-touch-icon" href="https://labone-unesco.github.io/favicon.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -129,6 +131,7 @@
         <a href="#/events" data-nav="events" class="nav-link whitespace-nowrap rounded-lg px-2.5 py-1.5 transition hover:text-unesco-600">Events</a>
         <a href="#/gallery" data-nav="gallery" class="nav-link whitespace-nowrap rounded-lg px-2.5 py-1.5 transition hover:text-unesco-600">Gallery</a>
         <a href="#/executives" data-nav="executives" class="nav-link whitespace-nowrap rounded-lg px-2.5 py-1.5 transition hover:text-unesco-600">Executives</a>
+        <a href="#/members" data-nav="members" class="nav-link whitespace-nowrap rounded-lg px-2.5 py-1.5 transition hover:text-unesco-600">Members</a>
       </nav>
 
       <div class="flex shrink-0 items-center gap-2">
@@ -157,6 +160,7 @@
         <a href="#/events" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-50">Events</a>
         <a href="#/gallery" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-50">Gallery</a>
         <a href="#/executives" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-50">Executives</a>
+        <a href="#/members" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-50">Members</a>
         <a href="#/join" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-50">Join &amp; Socials</a>
       </div>
     </div>
@@ -378,6 +382,33 @@
       <div id="executives-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
+    <!-- PAGE: PUBLIC CLUB MEMBERS DIRECTORY -->
+    <section id="page-members" class="page-view hidden mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-unesco-600">Official Roster</span>
+          <h1 class="font-display mt-1 text-3xl font-bold text-navy-900 sm:text-4xl">Club Members Directory</h1>
+          <p class="mt-1 text-sm text-slate-600">Approved Labone Senior High School Club for UNESCO members (contact details stay private).</p>
+        </div>
+        <a href="#/join" class="inline-flex w-fit items-center gap-1.5 rounded-lg bg-unesco-600 px-4 py-2 text-xs font-semibold text-white hover:bg-unesco-700">
+          <i data-lucide="user-plus" class="h-3.5 w-3.5"></i>
+          <span>Join Club</span>
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        <input id="public-member-search" type="text" placeholder="Search member by name, programme, or interest..." class="min-w-[220px] flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs focus:border-unesco-600 focus:outline-none" />
+        <select id="public-member-form-filter" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs focus:border-unesco-600 focus:outline-none">
+          <option value="all">All Classes / Forms</option>
+          <option value="Form 1">Form 1</option>
+          <option value="Form 2">Form 2</option>
+          <option value="Form 3">Form 3</option>
+        </select>
+      </div>
+
+      <div id="public-members-grid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
     <!-- PAGE: JOIN CLUB & SOCIALS -->
     <section id="page-join" class="page-view hidden mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <div class="grid gap-10 lg:grid-cols-2">
@@ -430,6 +461,41 @@
           <div id="socials-grid" class="mt-6 grid gap-4 sm:grid-cols-2"></div>
         </div>
       </div>
+
+      <!-- Member Feedback, Complaints & Views -->
+      <div class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-unesco-600">Member Voice</span>
+          <h2 class="font-display mt-1 text-2xl font-bold text-navy-900">Share Feedback, Complaints &amp; Views</h2>
+          <p class="mt-1 text-xs text-slate-500">Have a suggestion, concern, or complaint? Send it directly to the Labone UNESCO Executives. You can include your name or leave it blank to stay anonymous.</p>
+        </div>
+        <form id="feedback-form" class="mt-5 grid gap-4 sm:grid-cols-3">
+          <div>
+            <label for="fb-name" class="block text-xs font-semibold text-slate-700">Your Name (Optional)</label>
+            <input id="fb-name" type="text" placeholder="Leave blank for Anonymous" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-unesco-600 focus:outline-none" />
+          </div>
+          <div>
+            <label for="fb-form" class="block text-xs font-semibold text-slate-700">Class / Form (Optional)</label>
+            <input id="fb-form" type="text" placeholder="e.g., Form 2 Science" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-unesco-600 focus:outline-none" />
+          </div>
+          <div>
+            <label for="fb-category" class="block text-xs font-semibold text-slate-700">Type</label>
+            <select id="fb-category" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-unesco-600 focus:outline-none">
+              <option value="Suggestion / Idea">Suggestion / Idea</option>
+              <option value="Complaint / Concern">Complaint / Concern</option>
+              <option value="Club Activity Feedback">Club Activity Feedback</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label for="fb-message" class="block text-xs font-semibold text-slate-700">Your View or Complaint</label>
+            <textarea id="fb-message" rows="3" required placeholder="Write your message for the executives..." class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-unesco-600 focus:outline-none"></textarea>
+          </div>
+          <div class="sm:col-span-3">
+            <button type="submit" class="rounded-xl bg-navy-900 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-navy-800">Send to Executives</button>
+          </div>
+        </form>
+      </div>
     </section>
 
     <!-- PAGE: LOCKED EXECUTIVE PORTAL (#/admin) — ONLY SIGNED-IN EXECUTIVES CAN UPLOAD -->
@@ -476,6 +542,7 @@
             <button type="button" data-studio-tab="execs" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Update Executives</button>
             <button type="button" data-studio-tab="settings" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Social Handles</button>
             <button type="button" data-studio-tab="members" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Member Sign-Ups</button>
+            <button type="button" data-studio-tab="feedback" class="studio-tab-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">Member Feedback</button>
           </div>
 
           <!-- Form 1: Post News / Live -->
@@ -665,6 +732,18 @@
 
             <div id="admin-members-list" class="mt-4 space-y-2.5"></div>
           </div>
+
+          <!-- Panel 7: Member Feedback & Complaints (Executives Only) -->
+          <div id="studio-feedback-form" class="studio-panel mt-5 hidden">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-navy-900">Member Feedback, Complaints &amp; Views</h3>
+                <p class="text-[11px] text-slate-500">Private messages submitted by students and club members.</p>
+              </div>
+              <button id="refresh-feedback-btn" type="button" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-navy-900 hover:bg-slate-200">Refresh</button>
+            </div>
+            <div id="admin-feedback-list" class="mt-4 space-y-2.5"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -767,6 +846,7 @@
     let eventsList = [...DEFAULT_EVENTS];
     let mediaList = [...DEFAULT_MEDIA];
     let execsList = [...DEFAULT_EXECS];
+    let publicMembersList = [];
     let socials = { ...DEFAULT_SOCIALS };
     let newsFilter = 'all';
     let mediaFilter = 'all';
@@ -780,7 +860,7 @@
     }
 
     // Multi-Page Hash Router
-    const ROUTES = ['home', 'goals', 'achievements', 'news', 'events', 'gallery', 'executives', 'join', 'admin'];
+    const ROUTES = ['home', 'goals', 'achievements', 'news', 'events', 'gallery', 'executives', 'members', 'join', 'admin'];
     function navigateToRoute() {
       const raw = (window.location.hash || '#/home').replace('#/', '').trim();
       const route = ROUTES.includes(raw) ? raw : 'home';
@@ -998,6 +1078,39 @@
       });
     }
 
+    function renderPublicMembers() {
+      const grid = document.getElementById('public-members-grid');
+      if (!grid) return;
+      const q = (document.getElementById('public-member-search')?.value || '').trim().toLowerCase();
+      const formF = document.getElementById('public-member-form-filter')?.value || 'all';
+      const filtered = publicMembersList.filter(m => {
+        const okForm = formF === 'all' || (m.form || '') === formF;
+        const hay = `${m.name || ''} ${m.form || ''} ${m.track || ''} ${m.interest || ''}`.toLowerCase();
+        return okForm && (!q || hay.includes(q));
+      });
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+            <p class="text-sm font-semibold text-navy-900">No approved club members listed yet.</p>
+            <p class="mt-1 text-xs text-slate-500">Once executives approve student sign-ups in the Executive Portal, members appear here.</p>
+          </div>
+        `;
+        return;
+      }
+      grid.innerHTML = filtered.map(m => `
+        <div class="classic-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-bold text-navy-900">${m.name || 'Member'}</h3>
+            <span class="shrink-0 rounded-full bg-unesco-100 px-2.5 py-0.5 text-[11px] font-bold text-unesco-700">${m.form || '-'}</span>
+          </div>
+          <p class="mt-1 text-xs font-semibold text-slate-600">${m.track || ''}</p>
+          <div class="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200/80">
+            <span>${m.interest || 'UNESCO Member'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function renderSocials() {
       const grid = document.getElementById('socials-grid');
       const cards = [
@@ -1037,6 +1150,9 @@
       renderGallery();
       renderExecutives();
       renderSocials();
+      renderPublicMembers();
+      document.getElementById('public-member-search')?.addEventListener('input', renderPublicMembers);
+      document.getElementById('public-member-form-filter')?.addEventListener('change', renderPublicMembers);
       if (window.lucide) lucide.createIcons();
 
       // Mobile menu
@@ -1123,6 +1239,7 @@
           document.getElementById('soc-yt').value = socials.yt;
           document.getElementById('soc-email').value = socials.email;
           loadAdminMembers();
+          loadAdminFeedback();
         } else {
           loginForm.classList.remove('hidden');
           workspace.classList.add('hidden');
@@ -1436,24 +1553,91 @@
       document.getElementById('member-form-filter').addEventListener('change', renderAdminMembersList);
       document.getElementById('refresh-members-btn').addEventListener('click', loadAdminMembers);
 
+      // Member Feedback Form (Public -> Supabase feedback table)
+      document.getElementById('feedback-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const row = {
+          name: document.getElementById('fb-name').value.trim() || 'Anonymous',
+          form: document.getElementById('fb-form').value.trim(),
+          category: document.getElementById('fb-category').value,
+          message: document.getElementById('fb-message').value.trim()
+        };
+        if (!row.message) return;
+        if (sb) {
+          const { error } = await sb.from('feedback').insert([row]);
+          if (error) { showToast('Could not send: ' + error.message); return; }
+        }
+        e.target.reset();
+        showToast('Your feedback has been sent privately to the Executives!');
+      });
+
+      async function loadAdminFeedback() {
+        const box = document.getElementById('admin-feedback-list');
+        if (!box) return;
+        if (!sb) {
+          box.innerHTML = '<p class="text-xs text-slate-500">Connect Supabase to view member feedback.</p>';
+          return;
+        }
+        const { data, error } = await sb.from('feedback').select('*').order('created_at', { ascending: false });
+        if (error) {
+          box.innerHTML = `<p class="text-xs text-rose-600">${error.message}</p>`;
+          return;
+        }
+        if (!data || !data.length) {
+          box.innerHTML = '<p class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">No member feedback or complaints yet.</p>';
+          return;
+        }
+        box.innerHTML = data.map(fb => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-bold text-navy-900">${fb.name || 'Anonymous'}</span>
+                ${fb.form ? `<span class="ml-1.5 text-slate-500">(${fb.form})</span>` : ''}
+              </div>
+              <span class="rounded-full bg-unesco-100 px-2.5 py-0.5 text-[10px] font-bold text-unesco-700">${fb.category || 'Feedback'}</span>
+            </div>
+            <p class="mt-2 leading-relaxed text-slate-700">${fb.message || ''}</p>
+            <div class="mt-2.5 flex justify-end">
+              <button type="button" data-del-fb-id="${fb.id}" class="del-fb-btn rounded-lg border border-rose-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Delete / Resolved</button>
+            </div>
+          </div>
+        `).join('');
+
+        box.querySelectorAll('.del-fb-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.delFbId;
+            const { error } = await sb.from('feedback').delete().eq('id', id);
+            if (error) { showToast('Could not delete: ' + error.message); return; }
+            loadAdminFeedback();
+            showToast('Feedback removed.');
+          });
+        });
+      }
+      document.getElementById('refresh-feedback-btn').addEventListener('click', loadAdminFeedback);
+
       // Load live data from Supabase
       if (sb) {
         refreshAuthUI();
         (async () => {
           try {
-            const [nRes, eRes, mRes, exRes, sRes, cRes] = await Promise.all([
+            const [nRes, eRes, mRes, exRes, sRes, cRes, pmRes] = await Promise.all([
               sb.from('news').select('*').order('created_at', { ascending: false }),
               sb.from('events').select('*').order('created_at', { ascending: false }),
               sb.from('media').select('*').order('created_at', { ascending: false }),
               sb.from('executives').select('*'),
               sb.from('settings').select('*').eq('id', 'socials').maybeSingle(),
-              sb.from('members').select('id', { count: 'exact', head: true })
+              sb.from('members').select('id', { count: 'exact', head: true }),
+              sb.from('public_members').select('*').order('name', { ascending: true })
             ]);
             if (nRes.data && nRes.data.length) { newsList = nRes.data; renderNews(); }
             if (eRes.data && eRes.data.length) { eventsList = eRes.data; renderEvents(); }
             if (mRes.data && mRes.data.length) { mediaList = mRes.data; renderGallery(); }
             if (exRes.data && exRes.data.length) { execsList = exRes.data; renderExecutives(); }
             if (sRes.data && sRes.data.value) { socials = sRes.data.value; renderSocials(); }
+            if (pmRes && pmRes.data) {
+              publicMembersList = pmRes.data;
+              renderPublicMembers();
+            }
             if (typeof cRes.count === 'number') {
               sessionSignups = cRes.count;
               document.getElementById('member-count-display').textContent = String(sessionSignups);
