@@ -605,6 +605,17 @@
         <p class="mt-0.5 text-xs text-slate-500">Elected student leaders coordinating programmes, communications, and campus activities.</p>
         <div id="executives-grid" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
+
+      <div id="handover-section" class="mt-12 border-t border-slate-200 pt-8">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-unesco-600">Institutional Continuity</span>
+            <h2 class="font-display mt-1 text-xl font-bold text-navy-900 sm:text-2xl">Handover &amp; Past Administrations</h2>
+            <p class="mt-0.5 text-xs text-slate-500">Official record of executive transitions, handover dates, presiding patrons, and outgoing-to-incoming leadership.</p>
+          </div>
+        </div>
+        <div id="handovers-grid" class="mt-5 grid gap-5 md:grid-cols-2"></div>
+      </div>
     </section>
 
     <!-- PAGE: PUBLIC CLUB MEMBERS DIRECTORY -->
@@ -1026,6 +1037,7 @@
                     <option value="Treasurer">Treasurer</option>
                     <option value="Student Coordinator">Student Coordinator</option>
                     <option value="Organiser">Organiser</option>
+                    <option value="Assistant Organiser">Assistant Organiser</option>
                     <option value="Club Patron (Faculty)">Club Patron (Faculty)</option>
                   </select>
                 </div>
@@ -1092,6 +1104,53 @@
                 </div>
               </form>
               <div id="admin-patrons-list" class="mt-3 space-y-2"></div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-6">
+              <h3 class="text-sm font-bold text-navy-900">Handover &amp; Past Administrations</h3>
+              <p class="mt-0.5 text-[11px] text-slate-500">Record completed or upcoming executive handovers—including who handed over to whom, when, and the presiding patron.</p>
+              <form id="handover-form" class="mt-3 space-y-3">
+                <div class="grid gap-3 sm:grid-cols-3">
+                  <div>
+                    <label for="ho-year" class="block text-xs font-semibold text-slate-700">Academic Year Transition</label>
+                    <input id="ho-year" type="text" required placeholder="e.g., 2025/2026 → 2026/2027" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+                  </div>
+                  <div>
+                    <label for="ho-date" class="block text-xs font-semibold text-slate-700">Handover Date</label>
+                    <input id="ho-date" type="date" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+                  </div>
+                  <div>
+                    <label for="ho-status" class="block text-xs font-semibold text-slate-700">Status</label>
+                    <select id="ho-status" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs">
+                      <option value="Completed">Completed</option>
+                      <option value="Upcoming">Upcoming / Planned</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label for="ho-witness" class="block text-xs font-semibold text-slate-700">Presiding Patron / School Witness</label>
+                    <input id="ho-witness" type="text" placeholder="e.g., Linda Amoni (Club Patron)" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+                  </div>
+                  <div>
+                    <label for="ho-report-url" class="block text-xs font-semibold text-slate-700">Handover Report / Minutes URL (optional)</label>
+                    <input id="ho-report-url" type="url" placeholder="https://..." class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+                  </div>
+                </div>
+                <div>
+                  <label for="ho-transitions" class="block text-xs font-semibold text-slate-700">Outgoing → Incoming Leaders (one per line)</label>
+                  <textarea id="ho-transitions" rows="4" required placeholder="Club President: Outgoing Name → Incoming Name&#10;Secretary: Outgoing Name → Incoming Name&#10;Organiser: Outgoing Name → Incoming Name" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"></textarea>
+                </div>
+                <div>
+                  <label for="ho-notes" class="block text-xs font-semibold text-slate-700">Remarks / Ceremony Notes (optional)</label>
+                  <textarea id="ho-notes" rows="2" placeholder="e.g., Held at Labone SHS Assembly Hall in the presence of outgoing and incoming executives." class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"></textarea>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="submit" class="rounded-xl bg-unesco-600 px-5 py-2 text-xs font-semibold text-white hover:bg-unesco-700">Save Handover Record</button>
+                  <button id="ho-cancel-edit" type="button" class="hidden rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">Cancel Edit</button>
+                </div>
+              </form>
+              <div id="admin-handovers-list" class="mt-3 space-y-2.5"></div>
             </div>
           </div>
 
@@ -1481,6 +1540,10 @@
         about: 'Coordinates logistics, seating, equipment, venue setups, and on-the-ground execution for weekly meetings, workshops, excursions, and campus programmes.',
         importance: 'Turns plans into well-run, punctual events that reflect the discipline and excellence of Labone Senior High School.'
       },
+      'Assistant Organiser': {
+        about: 'Supports the Organiser with event preparation, venue arrangements, equipment tracking, attendance coordination, and campus mobilization during club activities.',
+        importance: 'Ensures smooth, reliable execution for large workshops, clean-ups, and meetings while providing dependable backup for the organizing team.'
+      },
       'Club Patron (Faculty)': {
         about: 'Faculty advisor appointed to supervise club governance, approve major activities and handovers, mentor student executives, and liaise with school leadership.',
         importance: 'Provides institutional oversight, stability, and guidance across academic years while safeguarding club standards and student welfare.'
@@ -1530,6 +1593,109 @@
       if (!m) return;
       m.classList.add('hidden');
       m.classList.remove('flex');
+    }
+
+    let handoversList = [];
+    let editingHandoverId = null;
+
+    function formatHandoverDate(raw) {
+      if (!raw) return 'Date to be confirmed';
+      const d = new Date(raw + 'T00:00:00');
+      if (isNaN(d.getTime())) return raw;
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function renderHandovers() {
+      const grid = document.getElementById('handovers-grid');
+      if (grid) {
+        if (!handoversList.length) {
+          grid.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+              <p class="text-sm font-semibold text-navy-900">No handover records published yet.</p>
+              <p class="mt-1 text-xs text-slate-500">Executives can log completed or upcoming handovers from <a href="#/admin" class="font-semibold text-unesco-600 underline">Leadership &amp; Patrons</a>.</p>
+            </div>`;
+        } else {
+          grid.innerHTML = handoversList.map(h => {
+            const done = (h.status || 'Completed') === 'Completed';
+            const lines = (h.transitions || '').split('\n').map(l => l.trim()).filter(Boolean);
+            return `
+              <div class="classic-card flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="rounded-full bg-navy-900 px-3 py-0.5 text-[11px] font-bold text-gold-400">${h.year || 'Handover'}</span>
+                    <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold ${done ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${h.status || 'Completed'}</span>
+                  </div>
+                  <div class="mt-3 space-y-1 text-xs text-slate-600">
+                    <div><strong class="text-navy-900">Date:</strong> ${formatHandoverDate(h.date)}</div>
+                    ${h.witness ? `<div><strong class="text-navy-900">Presiding Patron / Witness:</strong> ${h.witness}</div>` : ''}
+                  </div>
+                  ${lines.length ? `
+                    <div class="mt-3 rounded-xl border border-slate-100 bg-slate-50 p-3">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-unesco-600">Outgoing → Incoming</div>
+                      <ul class="mt-1.5 space-y-1 text-xs text-slate-700">
+                        ${lines.map(line => `<li class="leading-snug">${line}</li>`).join('')}
+                      </ul>
+                    </div>` : ''}
+                  ${h.notes ? `<p class="mt-3 text-xs leading-relaxed text-slate-600">${h.notes}</p>` : ''}
+                </div>
+                ${h.report_url ? `
+                  <a href="${h.report_url}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex w-fit items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-800">
+                    <i data-lucide="file-text" class="h-3.5 w-3.5 text-sky-300"></i>
+                    <span>View Handover Report</span>
+                  </a>` : ''}
+              </div>`;
+          }).join('');
+        }
+      }
+      renderAdminHandovers();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAdminHandovers() {
+      const box = document.getElementById('admin-handovers-list');
+      if (!box) return;
+      if (!handoversList.length) {
+        box.innerHTML = '<p class="text-xs text-slate-500">No handover records saved yet.</p>';
+        return;
+      }
+      box.innerHTML = handoversList.map((h, idx) => `
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+          <div class="min-w-0 flex-1">
+            <div class="truncate font-bold text-navy-900">${h.year} <span class="ml-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${h.status === 'Completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${h.status || 'Completed'}</span></div>
+            <div class="truncate text-slate-500">${formatHandoverDate(h.date)}${h.witness ? ' • ' + h.witness : ''}</div>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" data-edit-ho-idx="${idx}" class="edit-ho-btn rounded-lg border border-navy-900/20 bg-white px-3 py-1.5 text-[11px] font-semibold text-navy-900 hover:bg-slate-100">Edit</button>
+            <button type="button" data-del-ho-idx="${idx}" class="del-ho-btn rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Delete</button>
+          </div>
+        </div>
+      `).join('');
+      box.querySelectorAll('.edit-ho-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const h = handoversList[Number(btn.dataset.editHoIdx)];
+          if (!h) return;
+          editingHandoverId = h.id;
+          document.getElementById('ho-year').value = h.year || '';
+          document.getElementById('ho-date').value = h.date || '';
+          document.getElementById('ho-status').value = h.status || 'Completed';
+          document.getElementById('ho-witness').value = h.witness || '';
+          document.getElementById('ho-report-url').value = h.report_url || '';
+          document.getElementById('ho-transitions').value = h.transitions || '';
+          document.getElementById('ho-notes').value = h.notes || '';
+          document.getElementById('ho-cancel-edit').classList.remove('hidden');
+          document.getElementById('handover-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+      box.querySelectorAll('.del-ho-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.delHoIdx);
+          if (!confirm('Delete this handover record?')) return;
+          handoversList.splice(idx, 1);
+          if (sb) await sb.from('settings').upsert([{ id: 'handovers', value: handoversList }], { onConflict: 'id' });
+          renderHandovers();
+          showToast('Handover record deleted.');
+        });
+      });
     }
 
     let execsList = [...DEFAULT_EXECS];
@@ -2382,6 +2548,7 @@
       renderEvents();
       renderAchievements();
       renderPatrons();
+      renderHandovers();
       renderTermCalendar();
       renderGallery();
       renderResources();
@@ -2894,6 +3061,43 @@
         showToast('Patron profile saved!');
       });
 
+      // Handover & Past Administrations Form
+      document.getElementById('ho-cancel-edit').addEventListener('click', () => {
+        editingHandoverId = null;
+        document.getElementById('handover-form').reset();
+        document.getElementById('ho-cancel-edit').classList.add('hidden');
+      });
+      document.getElementById('handover-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const row = {
+          id: editingHandoverId || ('ho-' + Date.now()),
+          year: document.getElementById('ho-year').value.trim(),
+          date: document.getElementById('ho-date').value.trim(),
+          status: document.getElementById('ho-status').value,
+          witness: document.getElementById('ho-witness').value.trim(),
+          report_url: document.getElementById('ho-report-url').value.trim(),
+          transitions: document.getElementById('ho-transitions').value.trim(),
+          notes: document.getElementById('ho-notes').value.trim()
+        };
+        if (!row.year || !row.transitions) return;
+        if (editingHandoverId) {
+          const idx = handoversList.findIndex(x => x.id === editingHandoverId);
+          if (idx >= 0) handoversList[idx] = row;
+        } else {
+          handoversList.unshift(row);
+        }
+        if (sb) {
+          try { await sb.from('settings').upsert([{ id: 'handovers', value: handoversList }], { onConflict: 'id' }); } catch (err) {
+            showToast('Could not save handover: ' + err.message); return;
+          }
+        }
+        editingHandoverId = null;
+        document.getElementById('ho-cancel-edit').classList.add('hidden');
+        e.target.reset();
+        renderHandovers();
+        showToast('Handover record saved!');
+      });
+
       // Club Info & Socials
       document.getElementById('studio-settings-form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -3149,7 +3353,7 @@
         refreshAuthUI();
         (async () => {
           try {
-            const [nRes, eRes, mRes, exRes, sRes, ciRes, cRes, pmRes, rRes, achRes, patRes, tcRes, rsvpRes, epRes] = await Promise.all([
+            const [nRes, eRes, mRes, exRes, sRes, ciRes, cRes, pmRes, rRes, achRes, patRes, tcRes, rsvpRes, epRes, hoRes] = await Promise.all([
               sb.from('news').select('*').order('created_at', { ascending: false }),
               sb.from('events').select('*').order('created_at', { ascending: false }),
               sb.from('media').select('*').order('created_at', { ascending: false }),
@@ -3163,7 +3367,8 @@
               sb.from('settings').select('*').eq('id', 'patrons').maybeSingle(),
               sb.from('settings').select('*').eq('id', 'term_calendar').maybeSingle(),
               sb.from('event_rsvps').select('*'),
-              sb.from('settings').select('*').eq('id', 'exec_profiles').maybeSingle()
+              sb.from('settings').select('*').eq('id', 'exec_profiles').maybeSingle(),
+              sb.from('settings').select('*').eq('id', 'handovers').maybeSingle()
             ]);
             if (nRes.data && nRes.data.length) { newsList = nRes.data; renderNews(); }
             if (eRes.data && eRes.data.length) { eventsList = eRes.data; renderEvents(); }
@@ -3177,6 +3382,7 @@
             if (patRes && patRes.data && Array.isArray(patRes.data.value)) { patronsList = patRes.data.value; renderPatrons(); }
             if (tcRes && tcRes.data && Array.isArray(tcRes.data.value)) { termCalendarList = tcRes.data.value; renderTermCalendar(); }
             if (epRes && epRes.data && epRes.data.value) { execProfilesMap = epRes.data.value; renderExecutives(); }
+            if (hoRes && hoRes.data && Array.isArray(hoRes.data.value)) { handoversList = hoRes.data.value; renderHandovers(); }
             if (rsvpRes && rsvpRes.data) { eventRsvps = rsvpRes.data; renderEvents(); }
             if (typeof cRes.count === 'number') {
               sessionSignups = cRes.count;
