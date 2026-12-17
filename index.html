@@ -1039,6 +1039,14 @@
                 <input id="exec-bio" type="text" required placeholder="e.g., Form 3 General Science • Leads club strategy" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
               </div>
               <div>
+                <label for="exec-about" class="block text-xs font-semibold text-slate-700">Full Description / About (shown when tapped — optional)</label>
+                <textarea id="exec-about" rows="2" placeholder="Leave blank to use the official Labone UNESCO role description, or write a custom bio for this executive." class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+              </div>
+              <div>
+                <label for="exec-importance" class="block text-xs font-semibold text-slate-700">Importance to the Club (shown when tapped — optional)</label>
+                <textarea id="exec-importance" rows="2" placeholder="Leave blank to use the official role importance statement, or explain why this leader is vital to the club." class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+              </div>
+              <div>
                 <label for="exec-photo" class="block text-xs font-semibold text-slate-700">Executive Photo (optional — upload to add or replace photo)</label>
                 <input id="exec-photo" type="file" accept="image/*" class="mt-1 block w-full text-xs text-slate-600" />
               </div>
@@ -1275,6 +1283,44 @@
   </footer>
 
   <!-- Lightbox Modal -->
+  <!-- EXECUTIVE PROFILE DETAIL MODAL -->
+  <div id="exec-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
+      <div class="relative h-24 bg-gradient-to-r from-navy-950 via-navy-900 to-unesco-700">
+        <button id="exec-detail-close" type="button" aria-label="Close profile" class="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white transition hover:bg-white/25">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div class="px-6 pb-6">
+        <div class="-mt-12 flex flex-col items-center text-center">
+          <div id="exec-detail-avatar" class="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-navy-900 text-sky-300 shadow-lg"></div>
+          <span id="exec-detail-role" class="mt-3 inline-block rounded-full bg-unesco-100 px-3 py-1 text-[11px] font-bold text-unesco-700"></span>
+          <h3 id="exec-detail-name" class="font-display mt-2 text-xl font-bold text-navy-900"></h3>
+          <p id="exec-detail-bio" class="mt-1 text-xs font-medium text-slate-500"></p>
+        </div>
+
+        <div class="mt-5 space-y-3 text-left">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-unesco-600">
+              <i data-lucide="user-circle" class="h-3.5 w-3.5"></i>
+              <span>Who They Are &amp; Role in the Club</span>
+            </div>
+            <p id="exec-detail-about" class="mt-1.5 text-xs leading-relaxed text-slate-700"></p>
+          </div>
+          <div class="rounded-2xl border border-gold-400/35 bg-amber-50/60 p-4">
+            <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gold-600">
+              <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+              <span>Why This Role Matters</span>
+            </div>
+            <p id="exec-detail-importance" class="mt-1.5 text-xs leading-relaxed text-slate-700"></p>
+          </div>
+        </div>
+
+        <button id="exec-detail-close-btn" type="button" class="mt-5 w-full rounded-xl bg-navy-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-navy-800">Close Profile</button>
+      </div>
+    </div>
+  </div>
+
   <!-- RSVP MODAL -->
   <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
@@ -1402,6 +1448,90 @@
     let eventsList = [...DEFAULT_EVENTS];
     let mediaList = [];
     let resourcesList = [];
+    const DEFAULT_ROLE_DETAILS = {
+      'Club President': {
+        about: 'Chief student leader of the Labone Senior High School Club for UNESCO. Chairs executive meetings, sets the termly vision, and represents the club before school management, alumni, and external UNESCO partners.',
+        importance: 'Provides steady direction, accountability, and unity so every committee works together to achieve measurable impact on campus and in the community.'
+      },
+      'Vice President': {
+        about: 'Deputy head of the Executive Committee who supports the Club President in planning, monitors committee progress, and steps in to lead whenever the President is unavailable.',
+        importance: 'Keeps club operations running smoothly across terms and bridges executive decisions with day-to-day student committee work.'
+      },
+      'Secretary': {
+        about: 'Custodian of official club records, meeting minutes, attendance registers, correspondence, and formal circulars for members and school administration.',
+        importance: 'Preserves institutional memory and ensures clear, accurate documentation for school reports, handovers, and Ghana Commission for UNESCO submissions.'
+      },
+      'Treasurer': {
+        about: 'Oversees club dues, project budgets, fundraising records, and financial accountability in coordination with the Faculty Patron and Executive Committee.',
+        importance: 'Protects student trust and ensures eco-projects, outreach visits, and events are properly funded and transparently accounted for.'
+      },
+      'PRO (Public Relations Officer)': {
+        about: 'Official spokesperson responsible for external relations, announcements, partnerships, and presenting the club’s image accurately to students, teachers, and guests.',
+        importance: 'Builds visibility and credibility for Labone UNESCO, helping attract committed members, institutional support, and meaningful collaborations.'
+      },
+      'Communications & Media Lead': {
+        about: 'Directs the club’s digital presence, photography, video highlights, news updates, website publishing, and visual storytelling across official platforms.',
+        importance: 'Documents every milestone professionally so the club’s work is preserved, shared accurately, and recognized both on campus and beyond.'
+      },
+      'Student Coordinator': {
+        about: 'Links the Executive Committee with general members across forms, tracks committee participation, welcomes new recruits, and gathers student feedback.',
+        importance: 'Ensures every member feels included, informed, and actively engaged in club projects and UNESCO observance activities.'
+      },
+      'Organiser': {
+        about: 'Coordinates logistics, seating, equipment, venue setups, and on-the-ground execution for weekly meetings, workshops, excursions, and campus programmes.',
+        importance: 'Turns plans into well-run, punctual events that reflect the discipline and excellence of Labone Senior High School.'
+      },
+      'Club Patron (Faculty)': {
+        about: 'Faculty advisor appointed to supervise club governance, approve major activities and handovers, mentor student executives, and liaise with school leadership.',
+        importance: 'Provides institutional oversight, stability, and guidance across academic years while safeguarding club standards and student welfare.'
+      }
+    };
+
+    let execProfilesMap = {};
+
+    function getExecKey(ex) {
+      return String(ex.id || ex.role || ex.name || '').trim().toLowerCase();
+    }
+
+    function getExecRoleDetails(ex) {
+      const custom = execProfilesMap[getExecKey(ex)] || execProfilesMap[String(ex.name || '').trim().toLowerCase()] || {};
+      const fallback = DEFAULT_ROLE_DETAILS[ex.role] || {
+        about: `${ex.name} serves as ${ex.role} for the Labone Senior High School Club for UNESCO, supporting programmes, student engagement, and club operations.`,
+        importance: 'Contributes essential leadership and teamwork that keep the club active, organized, and aligned with UNESCO values.'
+      };
+      return {
+        about: (custom.about && custom.about.trim()) || fallback.about,
+        importance: (custom.importance && custom.importance.trim()) || fallback.importance
+      };
+    }
+
+    function openExecDetailModal(ex) {
+      if (!ex) return;
+      const details = getExecRoleDetails(ex);
+      const avatar = document.getElementById('exec-detail-avatar');
+      if (ex.photo) {
+        avatar.innerHTML = `<img src="${ex.photo}" alt="${ex.name}" class="h-full w-full object-cover" />`;
+      } else {
+        avatar.innerHTML = `<i data-lucide="user-check" class="h-10 w-10"></i>`;
+      }
+      document.getElementById('exec-detail-role').textContent = ex.role || 'Executive';
+      document.getElementById('exec-detail-name').textContent = ex.name || 'Club Leader';
+      document.getElementById('exec-detail-bio').textContent = ex.bio || '';
+      document.getElementById('exec-detail-about').textContent = details.about;
+      document.getElementById('exec-detail-importance').textContent = details.importance;
+      const m = document.getElementById('exec-detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeExecDetailModal() {
+      const m = document.getElementById('exec-detail-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
     let execsList = [...DEFAULT_EXECS];
     let patronsList = [...DEFAULT_PATRONS];
     let achievementsList = [...DEFAULT_ACHIEVEMENTS];
@@ -2086,16 +2216,23 @@
 
     function renderExecutives() {
       const grid = document.getElementById('executives-grid');
-      grid.innerHTML = execsList.map(ex => `
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+      grid.innerHTML = execsList.map((ex, idx) => `
+        <button type="button" data-open-exec-idx="${idx}" class="exec-card-btn group w-full rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-unesco-600/60 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-unesco-500">
           ${ex.photo
-            ? `<img src="${ex.photo}" alt="${ex.name}" class="mx-auto h-20 w-20 rounded-full object-cover ring-2 ring-unesco-600" />`
-            : `<div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-navy-900 text-sky-300"><i data-lucide="user-check" class="h-8 w-8"></i></div>`}
+            ? `<img src="${ex.photo}" alt="${ex.name}" class="mx-auto h-20 w-20 rounded-full object-cover ring-2 ring-unesco-600 transition group-hover:scale-105" />`
+            : `<div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-navy-900 text-sky-300 transition group-hover:scale-105"><i data-lucide="user-check" class="h-8 w-8"></i></div>`}
           <span class="mt-4 inline-block rounded-full bg-unesco-100 px-3 py-0.5 text-[11px] font-bold text-unesco-700">${ex.role}</span>
-          <h3 class="mt-2 text-base font-extrabold text-navy-900">${ex.name}</h3>
+          <h3 class="mt-2 text-base font-extrabold text-navy-900 group-hover:text-unesco-600">${ex.name}</h3>
           <p class="mt-1.5 text-xs leading-relaxed text-slate-600">${ex.bio}</p>
-        </div>
+          <span class="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-unesco-600 opacity-90 group-hover:underline">View Profile &amp; Role →</span>
+        </button>
       `).join('');
+      grid.querySelectorAll('.exec-card-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ex = execsList[Number(btn.dataset.openExecIdx)];
+          openExecDetailModal(ex);
+        });
+      });
       renderAdminExecs();
       if (window.lucide) lucide.createIcons();
     }
@@ -2139,6 +2276,9 @@
           roleSel.value = ex.role;
           document.getElementById('exec-name').value = ex.name || '';
           document.getElementById('exec-bio').value = ex.bio || '';
+          const customProf = execProfilesMap[getExecKey(ex)] || execProfilesMap[String(ex.name || '').trim().toLowerCase()] || {};
+          document.getElementById('exec-about').value = customProf.about || '';
+          document.getElementById('exec-importance').value = customProf.importance || '';
           document.getElementById('exec-cancel-edit').classList.remove('hidden');
           document.getElementById('exec-profile-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           showToast(`Editing ${ex.name} — upload a photo or edit details, then tap Save.`);
@@ -2608,6 +2748,19 @@
           }
           if (idx >= 0) execsList[idx] = { ...existing, ...row };
           else execsList.push(row);
+          const aboutTxt = document.getElementById('exec-about').value.trim();
+          const impTxt = document.getElementById('exec-importance').value.trim();
+          const pKey = getExecKey(row);
+          if (aboutTxt || impTxt) {
+            execProfilesMap[pKey] = { about: aboutTxt, importance: impTxt };
+            execProfilesMap[String(row.name || '').trim().toLowerCase()] = { about: aboutTxt, importance: impTxt };
+          } else {
+            delete execProfilesMap[pKey];
+            delete execProfilesMap[String(row.name || '').trim().toLowerCase()];
+          }
+          if (sb) {
+            try { await sb.from('settings').upsert([{ id: 'exec_profiles', value: execProfilesMap }], { onConflict: 'id' }); } catch (err) {}
+          }
           editingExecId = null;
           document.getElementById('exec-cancel-edit').classList.add('hidden');
           renderExecutives();
@@ -2624,6 +2777,13 @@
         document.getElementById('urgent-banner').classList.add('hidden');
       });
       document.getElementById('add-meeting-cal-btn').addEventListener('click', downloadNextMeetingIcs);
+
+      // Executive Profile Detail Modal
+      document.getElementById('exec-detail-close').addEventListener('click', closeExecDetailModal);
+      document.getElementById('exec-detail-close-btn').addEventListener('click', closeExecDetailModal);
+      document.getElementById('exec-detail-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'exec-detail-modal') closeExecDetailModal();
+      });
 
       // RSVP Modal
       document.getElementById('rsvp-modal-close').addEventListener('click', () => {
@@ -2989,7 +3149,7 @@
         refreshAuthUI();
         (async () => {
           try {
-            const [nRes, eRes, mRes, exRes, sRes, ciRes, cRes, pmRes, rRes, achRes, patRes, tcRes, rsvpRes] = await Promise.all([
+            const [nRes, eRes, mRes, exRes, sRes, ciRes, cRes, pmRes, rRes, achRes, patRes, tcRes, rsvpRes, epRes] = await Promise.all([
               sb.from('news').select('*').order('created_at', { ascending: false }),
               sb.from('events').select('*').order('created_at', { ascending: false }),
               sb.from('media').select('*').order('created_at', { ascending: false }),
@@ -3002,7 +3162,8 @@
               sb.from('settings').select('*').eq('id', 'achievements').maybeSingle(),
               sb.from('settings').select('*').eq('id', 'patrons').maybeSingle(),
               sb.from('settings').select('*').eq('id', 'term_calendar').maybeSingle(),
-              sb.from('event_rsvps').select('*')
+              sb.from('event_rsvps').select('*'),
+              sb.from('settings').select('*').eq('id', 'exec_profiles').maybeSingle()
             ]);
             if (nRes.data && nRes.data.length) { newsList = nRes.data; renderNews(); }
             if (eRes.data && eRes.data.length) { eventsList = eRes.data; renderEvents(); }
@@ -3015,6 +3176,7 @@
             if (achRes && achRes.data && Array.isArray(achRes.data.value)) { achievementsList = achRes.data.value; renderAchievements(); }
             if (patRes && patRes.data && Array.isArray(patRes.data.value)) { patronsList = patRes.data.value; renderPatrons(); }
             if (tcRes && tcRes.data && Array.isArray(tcRes.data.value)) { termCalendarList = tcRes.data.value; renderTermCalendar(); }
+            if (epRes && epRes.data && epRes.data.value) { execProfilesMap = epRes.data.value; renderExecutives(); }
             if (rsvpRes && rsvpRes.data) { eventRsvps = rsvpRes.data; renderEvents(); }
             if (typeof cRes.count === 'number') {
               sessionSignups = cRes.count;
